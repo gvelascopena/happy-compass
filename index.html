@@ -1,0 +1,3470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Compass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --paper: #fffcf3;
+    --paper-raised: #ffffff;
+    --ink: #2a2e35;
+    --ink-soft: #5b616b;
+    --ink-faint: #97a0aa;
+    --line: #e8e6de;
+    --teal: #12a294;
+    --teal-soft: #ddf4ef;
+    --teal-ink: #106b5f;
+    --rust: #ef5f83;
+    --rust-soft: #fbe3ea;
+    --rust-ink: #b5335a;
+    --gold: #ffab35;
+    --gold-soft: #fdedcf;
+    --sky: #3e93e8;
+    --sky-soft: #ddebfb;
+    --leaf: #35c17d;
+    --leaf-soft: #dcf5e6;
+    --grape: #9a6de0;
+    --grape-soft: #ede4fa;
+    --grape-mid: #cbb2ef;
+    --sky-mid: #9cc3f2;
+    --teal-mid: #7ecec0;
+    --gold-mid: #fecf82;
+    --rust-mid: #f7a8bd;
+    --coat: #ffab35;
+    --coat-dark: #d98f1f;
+    --hat: #12a294;
+    --hat-dark: #0d7e73;
+    --hair: #8a5a3b;
+    --hair-dark: #6e4630;
+    --skin: #f2c49b;
+    --skin-shadow: #d9a374;
+    --shadow: rgba(42, 46, 53, 0.08);
+    --focus: #12a294;
+
+    --font-display: 'Fraunces', ui-serif, Georgia, serif;
+    --font-body: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', monospace;
+  }
+
+  /* Happy Compass se queda siempre en su paleta clara y alegre,
+     a propósito, sin importar el modo oscuro del sistema. */
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--gold-soft); color: var(--ink); }
+
+  a { color: var(--teal); }
+
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 24px 96px;
+  }
+
+  /* ---------- Header ---------- */
+
+  .masthead {
+    padding: 56px 24px 40px;
+    margin: 0 -24px 48px;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(120deg, var(--grape-mid) 0%, var(--sky-mid) 25%, var(--teal-mid) 50%, var(--gold-mid) 75%, var(--rust-mid) 100%);
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .eyebrow .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--teal);
+    display: inline-block;
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .settings-gear-btn {
+    margin-left: auto;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    font-size: 18px;
+    color: var(--ink);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+
+  .settings-gear-btn:hover { background: rgba(255, 255, 255, 0.85); transform: rotate(25deg); }
+
+  .logo-mark { flex: none; }
+  .logo-needle-n { fill: var(--rust); }
+  .logo-needle-s { fill: var(--teal); }
+  .logo-dot { fill: var(--ink); }
+  .logo-stop-1 { stop-color: var(--grape); }
+  .logo-stop-2 { stop-color: var(--rust); }
+  .logo-stop-3 { stop-color: var(--gold); }
+  .logo-stop-4 { stop-color: var(--sky); }
+
+  h1.title {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-size: clamp(34px, 5.4vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin: 0 0 14px;
+    text-wrap: balance;
+  }
+
+  .hook {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 19px;
+    color: var(--teal-ink);
+    margin: 0 0 10px;
+    max-width: 52ch;
+    text-wrap: balance;
+  }
+
+  .credibility {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    margin: 0 0 14px;
+    max-width: 62ch;
+  }
+
+  .credibility b { color: var(--ink); font-weight: 600; }
+
+  .tagline {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink);
+    margin: 14px 0 0;
+  }
+
+  .subtitle {
+    font-size: 16px;
+    color: var(--ink);
+    max-width: 62ch;
+    margin: 0;
+  }
+
+  /* ---------- Tabs ---------- */
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 14px 0;
+    margin-bottom: 40px;
+    position: sticky;
+    top: 0;
+    background: var(--paper);
+    z-index: 10;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tab-btn {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    letter-spacing: 0.03em;
+    font-weight: 600;
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 10px 18px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    box-shadow: 0 1px 0 var(--shadow);
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  }
+
+  .tab-btn:hover {
+    border-color: var(--teal);
+    color: var(--ink);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px var(--shadow);
+  }
+
+  .tab-btn:active { transform: translateY(0); }
+
+  .tab-btn.active {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--paper-raised);
+    box-shadow: 0 3px 10px var(--shadow);
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ---------- Sub-pestañas dentro de Herramientas ---------- */
+
+  .subtabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .subtab-btn {
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    font-weight: 600;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 8px 4px;
+    color: var(--ink-faint);
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .subtab-btn:hover { color: var(--ink); }
+
+  .subtab-btn.active {
+    color: var(--teal-ink);
+    border-bottom-color: var(--teal);
+  }
+
+  .subtab-panel { display: none; }
+  .subtab-panel.active { display: block; }
+
+  /* ---------- Modal de ajustes ---------- */
+
+  .settings-modal-card {
+    position: relative;
+    text-align: left;
+    max-height: 82vh;
+    overflow-y: auto;
+  }
+
+  .modal-close-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-close-btn:hover { color: var(--ink); border-color: var(--ink-faint); }
+
+  .subtitle em {
+    font-style: normal;
+    color: var(--ink);
+    font-weight: 600;
+    background: linear-gradient(to top, var(--gold-soft) 0%, var(--gold-soft) 38%, transparent 38%);
+    padding: 0 2px;
+  }
+
+  /* ---------- Ajustes ---------- */
+
+  .settings-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+  }
+
+  .settings-stat {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+
+  .settings-stat .n {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--teal);
+    font-variant-numeric: tabular-nums;
+    display: block;
+  }
+
+  .settings-stat .l {
+    font-size: 12px;
+    color: var(--ink-faint);
+    font-family: var(--font-mono);
+  }
+
+  .danger-zone {
+    margin-top: 26px;
+    padding: 18px 20px;
+    border: 1px dashed var(--rust);
+    border-radius: 10px;
+    background: var(--rust-soft);
+  }
+
+  .danger-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 15.5px;
+    color: var(--rust-ink);
+    margin: 0 0 6px;
+  }
+
+  .danger-text {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin: 0 0 14px;
+  }
+
+  .btn-danger {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    background: none;
+    border: 1px solid var(--rust);
+    color: var(--rust-ink);
+    border-radius: 8px;
+    padding: 10px 18px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .btn-danger:hover { background: var(--rust); color: var(--paper-raised); }
+
+  /* ---------- Confeti de celebración ---------- */
+
+  .confetti-burst {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    z-index: 300;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    opacity: 1;
+    animation: confetti-fly 1.1s ease-out forwards;
+  }
+
+  @keyframes confetti-fly {
+    0% { transform: translate(-50%, -50%) scale(0.6); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .confetti-piece { animation: none; opacity: 0; }
+  }
+
+  /* ---------- Toast ---------- */
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--paper-raised);
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-family: var(--font-mono);
+    box-shadow: 0 8px 24px var(--shadow);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 200;
+    max-width: calc(100vw - 40px);
+    text-align: center;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ---------- Onboarding ---------- */
+
+  .onboard-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(42, 46, 53, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+  }
+
+  .onboard-overlay.hidden { display: none; }
+
+  .onboard-card {
+    background: var(--paper-raised);
+    border-radius: 16px;
+    padding: 32px 30px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 12px 40px var(--shadow);
+  }
+
+  .onboard-logo { font-size: 34px; margin-bottom: 10px; line-height: 1; }
+
+  .onboard-title {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 600;
+    margin: 0 0 12px;
+    text-wrap: balance;
+  }
+
+  .onboard-text {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    margin: 0 0 18px;
+    line-height: 1.5;
+  }
+
+  .onboard-text em { font-style: normal; font-weight: 600; color: var(--teal-ink); }
+
+  .onboard-list {
+    list-style: none;
+    margin: 0 0 22px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .onboard-list li {
+    font-size: 14px;
+    color: var(--ink);
+    padding-left: 22px;
+    position: relative;
+  }
+
+  .onboard-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-weight: 700;
+  }
+
+  /* ---------- Check-in de ánimo ---------- */
+
+  .checkin-card {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px 24px 26px;
+    margin-bottom: 20px;
+  }
+
+  .checkin-date {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-faint);
+    text-transform: capitalize;
+    margin: 0 0 6px;
+  }
+
+  .checkin-q {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 21px;
+    margin: 0 0 16px;
+    color: var(--ink);
+  }
+
+  .checkin-moods {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .checkin-mood-btn {
+    flex: 1;
+    min-width: 56px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .checkin-mood-btn .face-wrap {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+
+  .checkin-mood-btn:hover .face-wrap { transform: translateY(-2px); }
+  .checkin-mood-btn.chosen .face-wrap { transform: scale(1.08); }
+
+  .checkin-mood-btn .lb {
+    font-size: 11px;
+    color: var(--ink-faint);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .checkin-mood-btn.chosen .lb { color: var(--rust-ink); font-weight: 700; }
+
+  .checkin-tags {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--line);
+    display: none;
+  }
+
+  .checkin-tags.show { display: block; }
+
+  .checkin-tags-q {
+    font-size: 12.5px;
+    color: var(--ink-faint);
+    margin: 0 0 10px;
+  }
+
+  .checkin-tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+
+  .checkin-tag-btn {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 15px;
+    cursor: pointer;
+    color: var(--ink-soft);
+  }
+
+  .checkin-tag-btn:hover { border-color: var(--teal); color: var(--ink); }
+  .checkin-tag-btn.chosen { background: var(--teal-soft); border-color: var(--teal); color: var(--teal-ink); font-weight: 600; }
+
+  .checkin-save-btn {
+    width: 100%;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 15.5px;
+    color: var(--paper-raised);
+    background: var(--rust);
+    border: none;
+    border-radius: 999px;
+    padding: 15px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 14px var(--shadow);
+    transition: opacity 0.15s ease, transform 0.1s ease;
+  }
+
+  .checkin-save-btn:hover { opacity: 0.92; }
+  .checkin-save-btn:active { transform: scale(0.99); }
+
+  .checkin-done-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .checkin-done-face { flex: none; width: 48px; height: 48px; }
+  .checkin-done-text { font-size: 14px; color: var(--ink-soft); margin: 0; }
+  .checkin-done-text b { color: var(--ink); }
+
+  .checkin-week-card {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  .checkin-week-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 15.5px;
+    margin: 0 0 2px;
+    color: var(--ink);
+  }
+
+  .checkin-week-sub {
+    font-size: 12.5px;
+    color: var(--ink-faint);
+    margin: 0;
+  }
+
+  .checkin-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 64px;
+    margin-top: 16px;
+  }
+
+  .checkin-bar-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    gap: 6px;
+  }
+
+  .checkin-bar {
+    width: 100%;
+    max-width: 26px;
+    border-radius: 5px 5px 2px 2px;
+    background: var(--line);
+    transition: height 0.4s ease;
+  }
+
+  .checkin-bar-day {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+  }
+
+  .checkin-bar-day.is-today { color: var(--rust-ink); font-weight: 700; }
+
+  .checkin-suggest {
+    margin-top: 16px;
+    padding: 16px 18px;
+    border-radius: 10px;
+    background: var(--gold-soft);
+    border: 1px solid var(--line);
+  }
+
+  .checkin-suggest-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--rust-ink);
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+
+  .checkin-suggest h4 {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+
+  .checkin-suggest p { font-size: 13.5px; color: var(--ink-soft); margin: 0; }
+
+  .checkin-pattern {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin: 14px 0 0;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+  }
+
+  /* ---------- Compañero ---------- */
+
+  .companion-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 32px 24px 28px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .companion-visual { flex: none; width: 230px; height: 230px; margin-bottom: 6px; cursor: pointer; position: relative; }
+
+  .cc-bubble {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(6%) translateY(-8px) scale(0.85);
+    max-width: 240px;
+    background: var(--paper-raised);
+    border: 1.5px solid var(--ink);
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    box-shadow: 0 4px 14px var(--shadow);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .cc-bubble.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(6%) translateY(0) scale(1);
+  }
+
+  .cc-bubble-text { text-align: left; }
+
+  .cc-bubble-btn {
+    align-self: flex-start;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    background: var(--teal);
+    color: var(--paper-raised);
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+
+  .cc-bubble-btn:hover { opacity: 0.88; }
+
+  .cc-bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 38%;
+    width: 14px;
+    height: 14px;
+    background: var(--paper-raised);
+    border-right: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+    transform: rotate(45deg);
+  }
+
+  .cc-track { stroke: var(--line); }
+  .cc-ring { transition: stroke-dashoffset 0.7s ease; }
+  .cc-glow { filter: blur(9px); transition: opacity 0.5s ease; fill: var(--gold); }
+  .cc-needle-n { fill: var(--rust); }
+  .cc-needle-s { fill: var(--teal); }
+  .cc-face-bg { fill: var(--skin); stroke: var(--skin-shadow); stroke-width: 0.7; transition: all 0.4s ease; }
+  .cc-eyebrow { stroke: var(--ink); stroke-width: 1.2; stroke-linecap: round; fill: none; opacity: 0.75; }
+  .cc-nose { fill: var(--skin-shadow); opacity: 0.7; }
+  .cc-held-compass-ring { fill: var(--paper-raised); stroke: var(--ink); stroke-width: 0.9; }
+  .cc-pocket { fill: var(--paper-raised); stroke: var(--ink); stroke-width: 0.8; }
+  .cc-pocket-seam { stroke: var(--coat-dark); stroke-width: 0.8; fill: none; opacity: 0.7; }
+  .cc-eye-dot { fill: var(--ink); transition: all 0.4s ease; }
+  .cc-eye { stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; }
+  .cc-eye-shine { fill: #ffffff; }
+  .cc-blush { fill: var(--rust); opacity: 0.4; }
+  .cc-mouth { stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; transition: all 0.4s ease; }
+
+  .cc-hat-brim { fill: var(--hat-dark); stroke: var(--ink); stroke-width: 0.8; }
+  .cc-hat-crown { fill: var(--hat); stroke: var(--ink); stroke-width: 0.8; }
+  .cc-hat-band { stroke: var(--rust); stroke-width: 1.4; }
+  .cc-hat-shine { stroke: #ffffff; stroke-width: 0.9; stroke-linecap: round; fill: none; opacity: 0.35; }
+
+  .cc-coat { fill: var(--coat); stroke: var(--ink); stroke-width: 0.8; }
+  .cc-coat-shine { stroke: #ffffff; stroke-width: 1; stroke-linecap: round; fill: none; opacity: 0.25; }
+  .cc-coat-collar { stroke: var(--ink); stroke-width: 1.3; stroke-linecap: round; fill: none; }
+  .cc-freckle { fill: var(--skin-shadow); opacity: 0.55; }
+  .cc-hair { fill: var(--hair); stroke: var(--ink); stroke-width: 0.7; }
+  .cc-hair-strand { stroke: var(--hair); stroke-width: 2.4; stroke-linecap: round; fill: none; }
+  .cc-hair-dark { fill: var(--hair-dark); }
+  .cc-bow { fill: var(--rust); stroke: var(--ink); stroke-width: 0.6; }
+  .cc-bow-knot { fill: var(--rust-ink); }
+  .cc-lash { stroke: var(--ink); stroke-width: 1; stroke-linecap: round; fill: none; }
+
+  .cc-limb { stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; fill: none; opacity: 0; }
+  .cc-hand, .cc-foot { fill: var(--gold); stroke: var(--ink); stroke-width: 0.8; }
+
+  .cc-body-wrap { transform-origin: 26px 26px; }
+
+  .companion-visual.cc-celebrate .cc-body-wrap { animation: cc-jump 1.1s ease; }
+  .companion-visual.cc-celebrate .cc-arm-l { transform-origin: 15.5px 28px; animation: cc-arm-cheer-l 1.1s ease; }
+  .companion-visual.cc-celebrate .cc-arm-r { transform-origin: 36.5px 28px; animation: cc-arm-cheer-r 1.1s ease; }
+  .companion-visual.cc-celebrate .cc-leg-l { transform-origin: 19.5px 40.5px; animation: cc-leg-cheer-l 1.1s ease; }
+  .companion-visual.cc-celebrate .cc-leg-r { transform-origin: 32.5px 40.5px; animation: cc-leg-cheer-r 1.1s ease; }
+
+  @keyframes cc-jump {
+    0% { transform: translateY(0) rotate(0); }
+    25% { transform: translateY(-16px) rotate(-7deg); }
+    50% { transform: translateY(-2px) rotate(6deg); }
+    70% { transform: translateY(-9px) rotate(-4deg); }
+    100% { transform: translateY(0) rotate(0); }
+  }
+  @keyframes cc-arm-cheer-l {
+    0% { opacity: 0; transform: rotate(-6deg); }
+    12% { opacity: 1; }
+    30% { transform: rotate(-90deg); }
+    60% { transform: rotate(-60deg); }
+    88% { opacity: 1; }
+    100% { opacity: 0; transform: rotate(-6deg); }
+  }
+  @keyframes cc-arm-cheer-r {
+    0% { opacity: 0; transform: rotate(6deg); }
+    12% { opacity: 1; }
+    30% { transform: rotate(90deg); }
+    60% { transform: rotate(60deg); }
+    88% { opacity: 1; }
+    100% { opacity: 0; transform: rotate(6deg); }
+  }
+  @keyframes cc-leg-cheer-l {
+    0% { opacity: 0; transform: rotate(4deg); }
+    12% { opacity: 1; }
+    40% { transform: rotate(-34deg); }
+    88% { opacity: 1; }
+    100% { opacity: 0; transform: rotate(4deg); }
+  }
+  @keyframes cc-leg-cheer-r {
+    0% { opacity: 0; transform: rotate(-4deg); }
+    12% { opacity: 1; }
+    40% { transform: rotate(34deg); }
+    88% { opacity: 1; }
+    100% { opacity: 0; transform: rotate(-4deg); }
+  }
+
+  .cc-note {
+    position: absolute;
+    font-size: 22px;
+    pointer-events: none;
+    z-index: 250;
+    animation: cc-note-float 1.1s ease-out forwards;
+  }
+
+  @keyframes cc-note-float {
+    0% { transform: translate(-50%, -50%) scale(0.6) rotate(0deg); opacity: 1; }
+    100% { transform: translate(-50%, -220%) scale(1.15) rotate(18deg); opacity: 0; }
+  }
+
+  .companion-title {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 700;
+    margin: 0 0 4px;
+  }
+
+  .companion-body { display: flex; flex-direction: column; align-items: center; max-width: 340px; }
+
+  .companion-name-input {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 19px;
+    color: var(--ink);
+    background: none;
+    border: none;
+    border-bottom: 1px dashed var(--line);
+    padding: 2px 0;
+    margin-bottom: 8px;
+    width: 100%;
+    max-width: 240px;
+    text-align: center;
+  }
+
+  .companion-name-input:focus { outline: none; border-bottom-color: var(--teal); }
+
+  .companion-stage {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--teal-ink);
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+
+  .companion-msg {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  /* ---------- Today card ---------- */
+
+  #hoy { margin-bottom: 40px; }
+
+  .today-card {
+    border: 1px solid var(--line);
+    border-left-width: 6px;
+    border-left-style: solid;
+    border-radius: 14px;
+    padding: 26px 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 10px var(--shadow);
+  }
+
+  .today-badge {
+    font-family: var(--font-mono);
+    line-height: 1;
+    flex: none;
+    width: 72px; height: 72px;
+    border-radius: 16px;
+    color: var(--paper-raised);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px var(--shadow);
+  }
+
+  .today-badge .num { font-size: 28px; font-weight: 700; }
+  .today-badge .mon {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 2px;
+    opacity: 0.9;
+  }
+
+  .today-body { flex: 1; min-width: 220px; }
+
+  .today-day {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .today-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+
+  .today-text {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    max-width: 58ch;
+    margin: 0 0 10px;
+  }
+
+  .today-ideas {
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 58ch;
+  }
+
+  .today-ideas li {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.4;
+  }
+
+  .today-ideas li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-weight: 700;
+  }
+
+  .today-why-btn {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    background: none;
+    border: none;
+    color: var(--teal-ink);
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .today-why-btn:hover { color: var(--teal); }
+
+  .today-why {
+    display: none;
+    margin-top: 10px;
+    padding: 12px 16px;
+    background: var(--paper-raised);
+    border: 1px dashed var(--line);
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    max-width: 58ch;
+  }
+
+  .today-why.open { display: block; }
+
+  /* ---------- Section headings ---------- */
+
+  section { margin-bottom: 64px; }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+
+  h2.section-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 26px;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .section-note {
+    font-size: 14px;
+    color: var(--ink-faint);
+    font-family: var(--font-mono);
+  }
+
+  /* ---------- Ledger (thesis) ---------- */
+
+  .ledger {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .ledger-col {
+    background: var(--paper-raised);
+    padding: 22px 22px 26px;
+  }
+
+  .ledger-col.no { background: var(--rust-soft); }
+  .ledger-col.yes { background: var(--teal-soft); }
+
+  .ledger-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  .ledger-col.no .ledger-label { color: var(--rust-ink); }
+  .ledger-col.yes .ledger-label { color: var(--teal-ink); }
+
+  .ledger-mark {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex: none;
+  }
+
+  .ledger-col.no .ledger-mark { background: var(--rust); color: var(--paper-raised); }
+  .ledger-col.yes .ledger-mark { background: var(--teal); color: var(--paper-raised); }
+
+  .ledger ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .ledger li {
+    font-size: 15px;
+    line-height: 1.4;
+    padding-left: 18px;
+    position: relative;
+    color: var(--ink);
+  }
+
+  .ledger-col.no li::before {
+    content: "×";
+    position: absolute; left: 0; top: 0;
+    color: var(--rust);
+    font-weight: 700;
+  }
+
+  .ledger-col.yes li::before {
+    content: "✓";
+    position: absolute; left: 0; top: -1px;
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  @media (max-width: 620px) {
+    .ledger { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Thesis cards ---------- */
+
+  .tesis-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    text-align: left;
+    margin-bottom: 16px;
+  }
+
+  .tesis-toggle:hover { border-color: var(--teal); color: var(--ink); }
+
+  .tesis-toggle-icon {
+    flex: none;
+    color: var(--teal);
+    transition: transform 0.2s ease;
+  }
+
+  .tesis-toggle-icon.open { transform: rotate(180deg); }
+
+  .tesis-content { display: none; }
+  .tesis-content.open { display: block; }
+
+  .thesis-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+  }
+
+  .thesis-card {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--rust);
+    border-radius: 10px;
+    padding: 18px 18px 16px;
+  }
+
+  .thesis-card.right { border-top-color: var(--teal); }
+
+  .thesis-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .thesis-card.wrong .thesis-tag { background: var(--rust-soft); color: var(--rust-ink); }
+  .thesis-card.right .thesis-tag { background: var(--teal-soft); color: var(--teal-ink); }
+
+  .thesis-card h3 {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+
+  .thesis-card p {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  .thesis-divider {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    text-align: center;
+    margin: 24px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .thesis-divider::before, .thesis-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* ---------- Champion banner ---------- */
+
+  .champion-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--grape-soft);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+  }
+
+  .champion-emoji { font-size: 28px; flex: none; line-height: 1; }
+
+  .champion-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 16.5px;
+    margin: 0 0 2px;
+    color: var(--ink);
+  }
+
+  .champion-sub {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  /* ---------- Filter chips ---------- */
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--paper-raised);
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .chip:hover { border-color: var(--teal); color: var(--ink); }
+
+  .chip.active {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--paper-raised);
+  }
+
+  .chip:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, .companion-visual:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Card grid ---------- */
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+
+  .card:hover {
+    border-color: var(--ink-faint);
+    box-shadow: 0 4px 16px var(--shadow);
+  }
+
+  .card-cat {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .card h3 {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .card p {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .card .stat {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--teal-ink);
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+  }
+
+  .card .stat .num {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--teal);
+    flex: none;
+  }
+
+  /* ---------- Low day box ---------- */
+
+  .lowday {
+    background: var(--gold-soft);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px 26px 26px;
+  }
+
+  .lowday-intro {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    margin: 0 0 18px;
+    max-width: 62ch;
+  }
+
+  .lowday-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+  }
+
+  .lowday-item {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+
+  .lowday-item .n {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--rust);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .lowday-item h4 {
+    font-family: var(--font-display);
+    font-size: 16.5px;
+    margin: 6px 0 6px;
+    font-weight: 600;
+  }
+
+  .lowday-item p {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  .lowday-avoid {
+    margin: 16px 0 0;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+  }
+
+  .lowday-avoid b { color: var(--rust-ink); }
+
+  /* ---------- Library progress + try toggle ---------- */
+
+  .lib-progress {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--ink-faint);
+    margin: 0 0 16px;
+  }
+
+  .lib-progress b {
+    color: var(--teal);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card-try {
+    align-self: flex-start;
+    margin-top: 2px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 12px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .card-try:hover { border-color: var(--teal); color: var(--teal-ink); }
+
+  .card.is-tried { border-color: var(--teal); background: var(--teal-soft); }
+
+  .card.is-tried .card-try {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--paper-raised);
+  }
+
+  /* ---------- Weekly checklist ---------- */
+
+  .week-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .week-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 2px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .week-item:last-child { border-bottom: none; }
+
+  .week-item input[type="checkbox"] {
+    width: 18px; height: 18px;
+    accent-color: var(--teal);
+    flex: none;
+    cursor: pointer;
+  }
+
+  .week-item label {
+    font-size: 14.5px;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .week-item.done label {
+    color: var(--ink-faint);
+    text-decoration: line-through;
+  }
+
+  /* ---------- WOOP tool ---------- */
+
+  .woop-shell {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 28px;
+  }
+
+  .woop-intro {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    max-width: 60ch;
+    margin: 0 0 24px;
+  }
+
+  .woop-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 640px) {
+    .woop-grid { grid-template-columns: 1fr; }
+  }
+
+  .woop-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .woop-field label {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .woop-letter {
+    width: 20px; height: 20px;
+    border-radius: 5px;
+    background: var(--teal);
+    color: var(--paper-raised);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex: none;
+  }
+
+  .woop-field small {
+    color: var(--ink-faint);
+    font-size: 12.5px;
+    font-family: var(--font-body);
+    text-transform: none;
+    letter-spacing: normal;
+    font-weight: 400;
+    margin-top: -4px;
+  }
+
+  .woop-field textarea, .woop-field input {
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px;
+    resize: vertical;
+    min-height: 56px;
+  }
+
+  .woop-field input, .woop-field select { min-height: unset; }
+
+  .woop-field select {
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+
+  .exp-status-loading {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .exp-spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--line);
+    border-top-color: var(--teal);
+    border-radius: 50%;
+    animation: exp-spin 0.7s linear infinite;
+    flex: none;
+  }
+
+  @keyframes exp-spin { to { transform: rotate(360deg); } }
+
+  .woop-intro.is-error { color: var(--rust-ink); }
+
+  .exp-entry {
+    border-top: 1px solid var(--line);
+    padding: 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .exp-entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .exp-entry-name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  .exp-entry-date {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+  }
+
+  .exp-entry-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--teal-ink);
+    background: var(--teal-soft);
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    width: fit-content;
+  }
+
+  .exp-entry-text {
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin: 2px 0 0;
+  }
+
+  .woop-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .btn-save {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    background: var(--teal);
+    color: var(--paper-raised);
+    border: none;
+    border-radius: 8px;
+    padding: 11px 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: opacity 0.15s ease;
+  }
+
+  .btn-save:hover { opacity: 0.9; }
+
+  .save-msg {
+    font-size: 13px;
+    color: var(--teal);
+    font-family: var(--font-mono);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .save-msg.show { opacity: 1; }
+
+  /* ---------- History ---------- */
+
+  .history { margin-top: 22px; }
+
+  .history-empty {
+    font-size: 13.5px;
+    color: var(--ink-faint);
+    font-style: normal;
+    padding: 14px 0 0;
+  }
+
+  .entry {
+    border-top: 1px solid var(--line);
+    padding: 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .entry-date {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-faint);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .entry-wish {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .entry-row {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    display: flex;
+    gap: 8px;
+  }
+
+  .entry-row .tag {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    flex: none;
+    padding-top: 2px;
+  }
+
+  .entry-del {
+    background: none;
+    border: none;
+    color: var(--ink-faint);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    cursor: pointer;
+    padding: 2px 6px;
+  }
+
+  .entry-del:hover { color: var(--rust); }
+
+  /* ---------- Footer ---------- */
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+    font-size: 13px;
+    color: var(--ink-faint);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  footer .src {
+    font-family: var(--font-mono);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+    .cc-body-wrap, .cc-arm-l, .cc-arm-r, .cc-leg-l, .cc-leg-r { animation: none !important; }
+    .cc-note { display: none !important; }
+  }
+</style>
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<div class="onboard-overlay" id="onboard-overlay">
+  <div class="onboard-card">
+    <div class="onboard-logo">🧭</div>
+    <h2 class="onboard-title">Tu cerebro se equivoca casi siempre sobre lo que te hace feliz</h2>
+    <p class="onboard-text">Esta guía recoge, con estudios reales de la Universidad de Yale, dónde <em>sí</em> está la felicidad &mdash; para dejar de perseguirla donde no está.</p>
+    <ul class="onboard-list">
+      <li>Sabrás exactamente qué hacer hoy para sentirte mejor, sin pensarlo</li>
+      <li>Dejarás de posponer tus buenas intenciones y las convertirás en hábito</li>
+      <li>Entenderás por qué funciona cada cosa que pruebes, no solo que "hay que hacerla"</li>
+    </ul>
+    <button class="btn-save" id="onboard-start">Empezar</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="onboard-overlay hidden" id="settings-overlay">
+  <div class="onboard-card settings-modal-card">
+    <button class="modal-close-btn" id="settings-close-btn" type="button" aria-label="Cerrar ajustes">✕</button>
+    <h2 class="onboard-title">Ajustes y privacidad</h2>
+    <p class="woop-intro">No hace falta cuenta. Así es como funciona:</p>
+
+    <div class="settings-summary" id="settings-summary"></div>
+
+    <p class="woop-intro" style="margin-top:18px">Todo lo que apuntas se queda <b>solo en este navegador, en este dispositivo</b>. No se envía a ningún sitio. Si cambias de móvil u ordenador, o borras los datos del navegador, se pierde.</p>
+
+    <div class="danger-zone">
+      <p class="danger-title">Borrar todos mis datos</p>
+      <p class="danger-text">Esto borra tus check-ins, tus WOOP, las técnicas probadas, el checklist semanal, la racha y el nombre de tu Inspector en este navegador. No se puede deshacer.</p>
+      <button class="btn-danger" id="reset-btn" type="button">Borrar todos mis datos</button>
+      <div id="reset-confirm" hidden>
+        <p class="danger-text"><b>¿Seguro? No hay vuelta atrás.</b></p>
+        <button class="btn-danger" id="reset-yes" type="button">Sí, borrar todo</button>
+        <button class="btn-danger" id="reset-no" type="button">Cancelar</button>
+      </div>
+      <p class="save-msg" id="reset-msg" role="status"></p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="eyebrow"><span class="dot"></span> Cuaderno personal &middot; The Science of Well-Being, Yale</div>
+    <div class="brand-row">
+      <svg class="logo-mark" width="50" height="50" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <circle cx="26" cy="26" r="22.5" stroke="url(#logoRing)" stroke-width="3"></circle>
+        <path d="M26 9 L30.5 26 L26 21.5 L21.5 26 Z" class="logo-needle-n"></path>
+        <path d="M26 43 L21.5 26 L26 30.5 L30.5 26 Z" class="logo-needle-s"></path>
+        <circle cx="26" cy="26" r="3" class="logo-dot"></circle>
+        <defs>
+          <linearGradient id="logoRing" x1="2" y1="2" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" class="logo-stop-1"></stop>
+            <stop offset="33%" class="logo-stop-2"></stop>
+            <stop offset="66%" class="logo-stop-3"></stop>
+            <stop offset="100%" class="logo-stop-4"></stop>
+          </linearGradient>
+        </defs>
+      </svg>
+      <h1 class="title">Happy Compass</h1>
+      <button class="settings-gear-btn" id="settings-gear-btn" type="button" aria-label="Ajustes" title="Ajustes">⚙</button>
+    </div>
+    <p class="hook">Llevas años dejando que tu cerebro elija dónde buscar la felicidad. Se equivoca siempre.</p>
+    <p class="subtitle">Todo lo que el curso demuestra, con estudios y datos, sobre <em>dónde sí</em> está &mdash; para no seguir buscándola donde la mente insiste, equivocada, que está.</p>
+    <p class="credibility">Basado en <b>"The Science of Well-Being"</b>, el curso de psicología más popular en toda la historia de la Universidad de Yale, impartido por la profesora <b>Laurie Santos</b> &mdash;después se hizo público en YouTube y Coursera para cualquiera que quisiera hacerlo, en cualquier parte del mundo.</p>
+    <p class="tagline">🧭 Tu brújula hacia esos pequeños momentos que sí te hacen feliz de verdad.</p>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Secciones de Happy Compass">
+    <button class="tab-btn active" data-tab="hoy" type="button" role="tab" aria-selected="true" aria-controls="panel-hoy">🧭 Hoy</button>
+    <button class="tab-btn" data-tab="herramientas" type="button" role="tab" aria-selected="false" aria-controls="panel-herramientas">🧰 Herramientas</button>
+    <button class="tab-btn" data-tab="biblioteca" type="button" role="tab" aria-selected="false" aria-controls="panel-biblioteca">📚 Biblioteca</button>
+  </nav>
+
+  <div class="tab-panel active" id="panel-hoy" role="tabpanel">
+
+  <section id="hoy">
+    <div class="checkin-card" id="checkin-card"></div>
+    <div class="companion-card" id="companion-card">
+      <div class="companion-visual" id="companion-visual" role="button" tabindex="0" aria-label="Tocar para que tu Inspector Compass te dé un consejo"></div>
+      <div class="cc-bubble" id="cc-bubble"></div>
+      <div class="companion-body">
+        <p class="companion-title">🧭 Inspector Compass</p>
+        <input type="text" id="companion-name" class="companion-name-input" placeholder="Ponle un nombre a tu Inspector Compass">
+        <p class="companion-stage" id="companion-stage-label"></p>
+        <p class="companion-msg" id="companion-msg"></p>
+      </div>
+    </div>
+    <div class="today-card" id="today-card"></div>
+  </section>
+
+  <section id="tesis">
+    <button class="tesis-toggle" id="tesis-toggle" type="button">
+      <span>¿Por qué existe esta app? Buscas la felicidad en el sitio equivocado</span>
+      <span class="tesis-toggle-icon" id="tesis-toggle-icon">▾</span>
+    </button>
+    <div class="tesis-content" id="tesis-content">
+      <div class="thesis-grid">
+        <article class="thesis-card wrong"><span class="thesis-tag">✕ Trampa de la mente</span><h3>Más dinero y estatus</h3><p>Ayuda a cubrir necesidades, pero el efecto emocional se estanca pronto y el listón de "suficiente" siempre sube.</p></article>
+        <article class="thesis-card wrong"><span class="thesis-tag">✕ Trampa de la mente</span><h3>Cosas materiales</h3><p>Nos acostumbramos enseguida. Las experiencias compartidas se recuerdan mejor y dan menos pie a compararte.</p></article>
+        <article class="thesis-card wrong"><span class="thesis-tag">✕ Trampa de la mente</span><h3>Compararte con otros</h3><p>Las redes y la comparación hacia arriba hacen que veas peor una vida que, en realidad, está bien.</p></article>
+        <article class="thesis-card wrong"><span class="thesis-tag">✕ Trampa de la mente</span><h3>El logro perfecto</h3><p>La nota, el trabajo, la pareja ideal: en cuanto llegan, dejan de sorprenderte casi enseguida.</p></article>
+      </div>
+
+      <div class="thesis-divider">en cambio, sí funciona</div>
+
+      <div class="thesis-grid">
+        <article class="thesis-card right"><span class="thesis-tag">✓ Sí funciona</span><h3>Conectar con personas</h3><p>Amistades, charlas pequeñas y tiempo compartido, incluso con desconocidos.</p></article>
+        <article class="thesis-card right"><span class="thesis-tag">✓ Sí funciona</span><h3>Tiempo y descanso</h3><p>Dormir, moverte y proteger tiempo libre dan más resultado del que imaginamos.</p></article>
+        <article class="thesis-card right"><span class="thesis-tag">✓ Sí funciona</span><h3>Bondad y gratitud</h3><p>Ayudar, agradecer y fijarte en lo bueno, en vez de perseguir la siguiente cosa.</p></article>
+        <article class="thesis-card right"><span class="thesis-tag">✓ Sí funciona</span><h3>Tus fortalezas y el flow</h3><p>Usar lo que se te da bien, con el reto justo para meterte de lleno.</p></article>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <div class="tab-panel" id="panel-herramientas" role="tabpanel">
+
+  <nav class="subtabs" id="subtabs-herramientas" role="tablist" aria-label="Herramientas">
+    <button class="subtab-btn active" data-subtab="bajon" type="button" role="tab" aria-selected="true" aria-controls="subpanel-bajon">¿Día de bajón?</button>
+    <button class="subtab-btn" data-subtab="woop" type="button" role="tab" aria-selected="false" aria-controls="subpanel-woop">Método WOOP</button>
+    <button class="subtab-btn" data-subtab="semana" type="button" role="tab" aria-selected="false" aria-controls="subpanel-semana">Propuesta semanal</button>
+  </nav>
+
+  <div class="subtab-panel active" id="subpanel-bajon" role="tabpanel">
+  <section id="bajon">
+    <div class="section-head">
+      <h2 class="section-title">¿Día de bajón?</h2>
+      <span class="section-note">3 cosas rápidas, no hace falta arreglarlo todo hoy</span>
+    </div>
+    <div class="lowday">
+      <p class="lowday-intro">No es el momento de leer toda la biblioteca de abajo. Elige solo una de estas tres &mdash;son las que el curso respalda mejor cuando el ánimo está bajo.</p>
+      <div class="lowday-grid">
+        <div class="lowday-item"><span class="n">01</span><h4>Mueve el cuerpo</h4><p>10 minutos caminando o bailando. El ejercicio ayuda al ánimo incluso en dosis pequeñas.</p></div>
+        <div class="lowday-item"><span class="n">02</span><h4>Conecta con alguien</h4><p>Un mensaje o una llamada corta. No hace falta contarlo todo, basta con no quedarte sola.</p></div>
+        <div class="lowday-item"><span class="n">03</span><h4>Vuelve al presente</h4><p>Tres respiraciones lentas, nota 5 cosas que ves u oyes. Corta el bucle de pensamientos.</p></div>
+      </div>
+      <p class="lowday-avoid"><b>Evita, si puedes:</b> compararte, comprar por impulso, redes sociales o meterte de lleno a trabajar &mdash;prometen alivio y suelen dejarte igual o peor.</p>
+    </div>
+  </section>
+  </div>
+
+  <div class="subtab-panel" id="subpanel-woop" role="tabpanel">
+  <section id="woop">
+    <div class="section-head">
+      <h2 class="section-title">Practica WOOP</h2>
+      <span class="section-note">wish · outcome · obstacle · plan</span>
+    </div>
+    <div class="woop-shell">
+      <p class="woop-intro">La técnica con la que cierra el curso para convertir un deseo en algo que de verdad cumples. Cinco minutos, en orden: primero sueñas, luego te pones en lo difícil. No cambies el orden &mdash; el curso demuestra que si empiezas por el obstáculo, no funciona.</p>
+
+      <div class="woop-grid">
+        <div class="woop-field">
+          <label><span class="woop-letter">W</span> Deseo</label>
+          <small>¿Qué quieres, en concreto, esta semana?</small>
+          <textarea id="f-wish" placeholder="Ej: meditar 10 minutos, lunes, miércoles y viernes a las 8:00"></textarea>
+        </div>
+        <div class="woop-field">
+          <label><span class="woop-letter">O</span> Resultado</label>
+          <small>Imagínalo cumplido. ¿Qué sientes?</small>
+          <textarea id="f-outcome" placeholder="Ej: empiezo el día con la cabeza más despejada"></textarea>
+        </div>
+        <div class="woop-field">
+          <label><span class="woop-letter">O</span> Obstáculo</label>
+          <small>¿Qué hay en ti &mdash;no fuera&mdash; que te lo impide?</small>
+          <textarea id="f-obstacle" placeholder="Ej: me da pereza nada más sonar el despertador"></textarea>
+        </div>
+        <div class="woop-field">
+          <label><span class="woop-letter">P</span> Plan</label>
+          <small>Si [obstáculo], entonces...</small>
+          <textarea id="f-plan" placeholder="Ej: si me da pereza, entonces me siento igualmente 2 minutos"></textarea>
+        </div>
+      </div>
+
+      <div class="woop-actions">
+        <button class="btn-save" id="save-btn">Guardar entrada</button>
+        <span class="save-msg" id="save-msg">Guardado ✓</span>
+      </div>
+
+      <div class="history" id="history">
+        <p class="history-empty" id="history-empty">Todavía no tienes entradas. Se guardan solo en este navegador.</p>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <div class="subtab-panel" id="subpanel-semana" role="tabpanel">
+  <section id="semana">
+    <div class="section-head">
+      <h2 class="section-title">Esta semana, una sola cosa</h2>
+      <span class="section-note">pequeño, no perfecto</span>
+    </div>
+    <div class="woop-shell">
+      <p class="woop-intro">El curso insiste en esto: no lo cambies todo de golpe. Marca solo una para probar esta semana &mdash;se guarda en este navegador.</p>
+      <ul class="week-list" id="week-list">
+        <li class="week-item"><input type="checkbox" id="w1"><label for="w1">Escribir mi plan WOOP de esta semana</label></li>
+        <li class="week-item"><input type="checkbox" id="w2"><label for="w2">Hacer 5 actos de bondad en un mismo día</label></li>
+        <li class="week-item"><input type="checkbox" id="w3"><label for="w3">Proteger una noche de sueño (7&ndash;8h)</label></li>
+        <li class="week-item"><input type="checkbox" id="w4"><label for="w4">Tener una conversación un poco más larga con alguien</label></li>
+        <li class="week-item"><input type="checkbox" id="w5"><label for="w5">10 minutos sin móvil, estando presente</label></li>
+      </ul>
+    </div>
+  </section>
+  </div>
+
+  </div>
+
+  <div class="tab-panel" id="panel-biblioteca" role="tabpanel">
+
+  <section id="biblioteca">
+    <div class="section-head">
+      <h2 class="section-title">Biblioteca de hallazgos</h2>
+      <span class="section-note">24 técnicas, con el dato que las respalda</span>
+    </div>
+
+    <div class="champion-banner" id="champion-banner"></div>
+
+    <div class="filters" id="filters" role="group" aria-label="Filtrar técnicas por categoría">
+      <button class="chip active" data-filter="todas" type="button" aria-pressed="true">Todas</button>
+      <button class="chip" data-filter="adaptacion" type="button" aria-pressed="false">Adaptación</button>
+      <button class="chip" data-filter="comparacion" type="button" aria-pressed="false">Comparación social</button>
+      <button class="chip" data-filter="conexion" type="button" aria-pressed="false">Bondad y conexión</button>
+      <button class="chip" data-filter="cuerpo" type="button" aria-pressed="false">Cuerpo y mente</button>
+      <button class="chip" data-filter="metas" type="button" aria-pressed="false">Fortalezas y metas</button>
+    </div>
+
+    <p class="lib-progress" id="lib-progress"></p>
+
+    <div class="grid" id="grid"></div>
+  </section>
+
+  </div>
+
+  <footer>
+    <span>Happy Compass &middot; proyecto personal</span>
+    <span class="src">basado en 32 lecciones de Laurie Santos (Yale)</span>
+    <span style="flex-basis:100%">No está hecho ni respaldado por la Universidad de Yale. No sustituye a un profesional de la salud: si lo estás pasando mal, pide ayuda.</span>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Plegar/desplegar "por qué existe esta app" ----------
+
+  (function () {
+    var toggle = document.getElementById("tesis-toggle");
+    if (!toggle) return;
+    var content = document.getElementById("tesis-content");
+    var icon = document.getElementById("tesis-toggle-icon");
+    toggle.addEventListener("click", function () {
+      var open = content.classList.toggle("open");
+      icon.classList.toggle("open", open);
+    });
+  })();
+
+  // ---------- Registro de datos sincronizados entre dispositivos ----------
+  // Va aquí arriba, antes que cualquier otra sección, porque el primer pintado
+  // de la página (racha, compañero...) ya guarda datos y necesita este registro
+  // listo. Para añadir un dato nuevo que sincronice: una entrada aquí (su clave
+  // de localStorage + cómo refrescar la pantalla al recibir un cambio de otro
+  // dispositivo), y en el punto donde se guarda, llamar a
+  // saveSyncField("nombre", valor) en vez de localStorage.setItem a mano.
+  var SYNC_FIELDS = {
+    checkins: {
+      key: "happy-compass-checkins",
+      refresh: function () {
+        // Si ahora mismo tienes un ánimo elegido pero sin guardar, no lo borres
+        // solo porque haya llegado un cambio sincronizado de otra cosa (WOOP, etc.).
+        if (ccCheckinPending) return;
+        if (typeof renderCheckin === "function") renderCheckin();
+      }
+    },
+    streak: {
+      key: "happy-compass-streak",
+      refresh: function () { if (typeof renderCompanion === "function") renderCompanion(); }
+    },
+    lastStage: {
+      key: "happy-compass-last-stage",
+      refresh: function () { if (typeof renderCompanion === "function") renderCompanion(); }
+    },
+    companionName: {
+      key: "happy-compass-companion-name",
+      refresh: function () {
+        var nameInput = document.getElementById("companion-name");
+        if (nameInput) { try { nameInput.value = localStorage.getItem("happy-compass-companion-name") || ""; } catch (e) {} }
+      }
+    },
+    tried: {
+      key: "happy-compass-tried",
+      refresh: function () {
+        if (typeof renderCards === "function" && filters) {
+          var activeChip = filters.querySelector(".chip.active");
+          renderCards(activeChip ? activeChip.getAttribute("data-filter") : "todas");
+        }
+        if (typeof updateChampion === "function") updateChampion();
+      }
+    },
+    week: {
+      key: "happy-compass-week",
+      refresh: function () {
+        var wk = {};
+        try { wk = JSON.parse(localStorage.getItem("happy-compass-week") || "{}"); } catch (e) {}
+        document.querySelectorAll("#week-list input[type='checkbox']").forEach(function (box) {
+          box.checked = !!wk[box.id];
+          box.closest(".week-item").classList.toggle("done", box.checked);
+        });
+      }
+    },
+    woop: {
+      key: "brujula-woop-entries",
+      refresh: function () { if (typeof renderHistory === "function") renderHistory(); }
+    }
+  };
+
+  var SYNC_KEYS = Object.keys(SYNC_FIELDS).map(function (name) { return SYNC_FIELDS[name].key; });
+
+  // ---------- Aviso flotante (toast) ----------
+
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2000);
+  }
+
+  // ---------- Onboarding (solo la primera vez) ----------
+
+  (function () {
+    var overlay = document.getElementById("onboard-overlay");
+    if (!overlay) return;
+    var KEY = "happy-compass-onboarded";
+    var seen;
+    try { seen = localStorage.getItem(KEY); } catch (e) { seen = null; }
+
+    if (seen) {
+      overlay.classList.add("hidden");
+      return;
+    }
+
+    var startBtn = document.getElementById("onboard-start");
+    startBtn.addEventListener("click", function () {
+      overlay.classList.add("hidden");
+      try { localStorage.setItem(KEY, "1"); } catch (e) { /* si no se guarda, se verá otra vez, no rompe nada */ }
+    });
+  })();
+
+  // ---------- Check-in de ánimo diario ----------
+
+  var CHECKIN_KEY = "happy-compass-checkins";
+  var MOOD_OPTIONS = [
+    { v: 1, em: "😞", lb: "Mal" },
+    { v: 2, em: "😕", lb: "Regular" },
+    { v: 3, em: "😐", lb: "Normal" },
+    { v: 4, em: "🙂", lb: "Bien" },
+    { v: 5, em: "😄", lb: "Genial" }
+  ];
+  var CHECKIN_TAGS = ["Trabajo", "Sueño", "Gente", "Salud", "Otro"];
+  var TAG_TECHNIQUE = {
+    "Trabajo": "Cambia tu entorno, no tu fuerza de voluntad",
+    "Sueño": "Prioriza dormir 7-8 horas",
+    "Gente": "Habla con un desconocido",
+    "Salud": "Muévete 30 min, 3 veces por semana",
+    "Otro": "Medita, la técnica que sea"
+  };
+  var CHECKIN_PROMPTS = [
+    "¿Cómo estás hoy?",
+    "¿Qué tal llevas el día?",
+    "Un momento para ti: ¿cómo te sientes ahora?",
+    "¿Cómo va tu ánimo hoy?",
+    "Antes de seguir, ¿cómo estás?"
+  ];
+  var WEEKDAY_NAMES = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
+
+  function todayDateStr() {
+    var now = new Date();
+    var pad = function (n) { return n < 10 ? "0" + n : "" + n; };
+    return now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+  }
+
+  var CHECKIN_DAY_NAMES = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+  var CHECKIN_MONTH_NAMES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+
+  function formatCheckinDate() {
+    var now = new Date();
+    return CHECKIN_DAY_NAMES[now.getDay()] + ", " + now.getDate() + " de " + CHECKIN_MONTH_NAMES[now.getMonth()];
+  }
+
+  function moodFaceSVG(level, selected) {
+    var curveMap = { 1: -7, 2: -3.5, 3: 0, 4: 3.5, 5: 7 };
+    var c = curveMap[level];
+    var bg = selected ? "var(--rust)" : "var(--line)";
+    var fg = selected ? "#ffffff" : "var(--ink-soft)";
+    return '<svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">' +
+      '<circle cx="24" cy="24" r="24" fill="' + bg + '"></circle>' +
+      '<circle cx="17" cy="20" r="2.3" fill="' + fg + '"></circle>' +
+      '<circle cx="31" cy="20" r="2.3" fill="' + fg + '"></circle>' +
+      '<path d="M15 30 Q24 ' + (30 + c) + ' 33 30" stroke="' + fg + '" stroke-width="2.4" fill="none" stroke-linecap="round"></path>' +
+      '</svg>';
+  }
+
+  function loadCheckins() {
+    try { return JSON.parse(localStorage.getItem(CHECKIN_KEY) || "[]"); } catch (e) { return []; }
+  }
+
+  function saveCheckins(list) {
+    saveSyncField("checkins", JSON.stringify(list));
+  }
+
+  function upsertCheckin(date, mood, tag) {
+    var list = loadCheckins();
+    var idx = list.findIndex(function (c) { return c.date === date; });
+    var entry = { date: date, mood: mood, tag: tag || null, ts: new Date().toISOString() };
+    if (idx === -1) { list.push(entry); } else { list[idx] = entry; }
+    saveCheckins(list);
+    return list;
+  }
+
+  function renderCheckin() {
+    var el = document.getElementById("checkin-card");
+    if (!el) return;
+    ccCheckinPending = false;
+    var checkins = loadCheckins();
+    var today = todayDateStr();
+    var todayEntry = checkins.find(function (c) { return c.date === today; });
+
+    if (todayEntry) {
+      renderCheckinDone(el, checkins, todayEntry);
+    } else {
+      renderCheckinPrompt(el);
+    }
+  }
+
+  var ccCheckinPending = false;
+
+  function renderCheckinPrompt(el) {
+    var prompt = CHECKIN_PROMPTS[Math.floor(Math.random() * CHECKIN_PROMPTS.length)];
+    var pendingMood = null;
+    var pendingTag = null;
+
+    function paint() {
+      el.innerHTML =
+        '<p class="checkin-date">' + formatCheckinDate() + '</p>' +
+        '<p class="checkin-q">' + prompt + '</p>' +
+        '<div class="checkin-moods">' +
+        MOOD_OPTIONS.map(function (m) {
+          var chosen = pendingMood === m.v;
+          return '<button class="checkin-mood-btn' + (chosen ? " chosen" : "") + '" data-mood="' + m.v + '" type="button" aria-pressed="' + chosen + '">' +
+            '<span class="face-wrap">' + moodFaceSVG(m.v, chosen) + '</span>' +
+            '<span class="lb">' + m.lb + '</span></button>';
+        }).join("") +
+        '</div>' +
+        '<div class="checkin-tags' + (pendingMood ? " show" : "") + '">' +
+          '<p class="checkin-tags-q">¿Por algo en concreto? (opcional)</p>' +
+          '<div class="checkin-tag-row">' +
+          CHECKIN_TAGS.map(function (t) {
+            return '<button class="checkin-tag-btn' + (pendingTag === t ? " chosen" : "") + '" data-tag="' + t + '" type="button" aria-pressed="' + (pendingTag === t) + '">' + t + '</button>';
+          }).join("") +
+          '</div>' +
+          '<button class="checkin-save-btn" id="checkin-save-btn" type="button">✓ Guardar registro</button>' +
+        '</div>';
+
+      el.querySelectorAll(".checkin-mood-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          pendingMood = parseInt(btn.getAttribute("data-mood"), 10);
+          ccCheckinPending = true;
+          paint();
+        });
+      });
+      el.querySelectorAll(".checkin-tag-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var t = btn.getAttribute("data-tag");
+          pendingTag = pendingTag === t ? null : t;
+          paint();
+        });
+      });
+      var saveBtn = document.getElementById("checkin-save-btn");
+      if (saveBtn) {
+        saveBtn.addEventListener("click", function () {
+          if (pendingMood === null) return;
+          ccCheckinPending = false;
+          upsertCheckin(todayDateStr(), pendingMood, pendingTag);
+          updateChampionSafe();
+          if (typeof ccCelebrate === "function") { ccCelebrate(); }
+          renderCheckin();
+        });
+      }
+    }
+
+    paint();
+  }
+
+  function renderCheckinDone(el, checkins, todayEntry) {
+    var moodInfo = MOOD_OPTIONS.find(function (m) { return m.v === todayEntry.mood; });
+    var html = '<p class="checkin-date">' + formatCheckinDate() + '</p>' +
+      '<div class="checkin-done-row"><span class="checkin-done-face">' + moodFaceSVG(moodInfo.v, true) + '</span><p class="checkin-done-text">Ya has registrado cómo te sientes hoy' + (todayEntry.tag ? " &mdash; <b>" + todayEntry.tag + "</b>" : "") + '.</p></div>';
+
+    if (todayEntry.tag && typeof CARDS !== "undefined") {
+      var techTitle = TAG_TECHNIQUE[todayEntry.tag];
+      var card = CARDS.find(function (c) { return c.title === techTitle; });
+      if (card) {
+        var lowMood = todayEntry.mood <= 2;
+        html += '<div class="checkin-suggest">' +
+          '<p class="checkin-suggest-eyebrow">' + (lowMood ? "Para ahora mismo" : "Ya que va por ahí") + '</p>' +
+          '<h4>' + card.title + '</h4>' +
+          '<p>' + card.text + '</p>' +
+        '</div>';
+      }
+    }
+
+    if (checkins.length >= 3) {
+      html += '<div class="checkin-week-card">' +
+        '<p class="checkin-week-title">Tu semana</p>' +
+        '<p class="checkin-week-sub">Cómo te has sentido</p>' +
+        renderCheckinChart(checkins);
+      var pattern = detectCheckinPattern(checkins);
+      if (pattern) { html += '<p class="checkin-pattern">✦ ' + pattern + '</p>'; }
+      html += '</div>';
+    }
+
+    el.innerHTML = html;
+  }
+
+  function renderCheckinChart(checkins) {
+    var days = [];
+    var todayKey = todayDateStr();
+    for (var i = 6; i >= 0; i--) {
+      var d = new Date();
+      d.setDate(d.getDate() - i);
+      var pad = function (n) { return n < 10 ? "0" + n : "" + n; };
+      var key = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+      var entry = checkins.find(function (c) { return c.date === key; });
+      days.push({ label: WEEKDAY_NAMES[d.getDay()], mood: entry ? entry.mood : null, dayIndex: d.getDay(), isToday: key === todayKey });
+    }
+    var bars = days.map(function (d) {
+      var pct = d.mood ? (d.mood / 5) * 100 : 6;
+      var color = (typeof DAY_PLAN !== "undefined" && DAY_PLAN[d.dayIndex]) ? DAY_PLAN[d.dayIndex].color : "teal";
+      var barStyle = d.mood
+        ? "height:" + pct + "%;background:var(--" + color + ")"
+        : "height:" + pct + "%;background:var(--line)";
+      return '<div class="checkin-bar-col"><div class="checkin-bar" style="' + barStyle + '"></div><span class="checkin-bar-day' + (d.isToday ? " is-today" : "") + '">' + d.label + '</span></div>';
+    }).join("");
+    return '<div class="checkin-chart">' + bars + '</div>';
+  }
+
+  function detectCheckinPattern(checkins) {
+    if (checkins.length < 4) return null;
+    var byDay = {};
+    checkins.forEach(function (c) {
+      var d = new Date(c.date + "T00:00:00").getDay();
+      if (!byDay[d]) byDay[d] = [];
+      byDay[d].push(c.mood);
+    });
+    var overallAvg = checkins.reduce(function (s, c) { return s + c.mood; }, 0) / checkins.length;
+    var best = null;
+    Object.keys(byDay).forEach(function (d) {
+      var vals = byDay[d];
+      if (vals.length < 2) return;
+      var avg = vals.reduce(function (s, v) { return s + v; }, 0) / vals.length;
+      if (avg - overallAvg >= 0.6 && (!best || avg > best.avg)) { best = { day: parseInt(d, 10), avg: avg }; }
+    });
+    if (!best) return null;
+    var DAY_FULL = ["domingos", "lunes", "martes", "miércoles", "jueves", "viernes", "sábados"];
+    return "Sueles sentirte mejor los " + DAY_FULL[best.day] + ".";
+  }
+
+  function updateChampionSafe() {
+    if (typeof renderCompanion === "function") { renderCompanion(); }
+  }
+
+  // ---------- Racha de visitas + Compañero (mecanismo de retorno diario) ----------
+
+  var STREAK_KEY = "happy-compass-streak";
+
+  // Cálculo puro de la racha: recibe lo guardado y "ahora", devuelve el resultado.
+  // No toca localStorage ni la pantalla, para poder comprobarlo con fechas inventadas.
+  function computeStreak(prev, now) {
+    var pad = function (n) { return n < 10 ? "0" + n : "" + n; };
+    var todayStr = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+
+    var data = prev ? Object.assign({}, prev) : null;
+    var daysAway = 0;
+    var changed = false;
+    if (!data) {
+      data = { lastVisit: todayStr, streak: 1 };
+      changed = true;
+    } else if (data.lastVisit !== todayStr) {
+      var last = new Date(data.lastVisit + "T00:00:00");
+      var today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      daysAway = Math.round((today0 - last) / 86400000);
+      data.streak = daysAway === 1 ? (data.streak || 0) + 1 : 1;
+      data.lastVisit = todayStr;
+      changed = true;
+    }
+    return { data: data, daysAway: daysAway, changed: changed };
+  }
+
+  function updateStreakData() {
+    var prev;
+    try { prev = JSON.parse(localStorage.getItem(STREAK_KEY) || "null"); } catch (e) { prev = null; }
+
+    var res = computeStreak(prev, new Date());
+    if (res.changed) {
+      saveSyncField("streak", JSON.stringify(res.data));
+    }
+    res.data.daysAway = res.daysAway;
+    return res.data;
+  }
+
+  function celebrateStageUp(stage) {
+    var anchor = document.getElementById("companion-visual");
+    if (anchor) {
+      var rect = anchor.getBoundingClientRect();
+      var colors = ["rust", "gold", "teal", "sky", "leaf", "grape"];
+      var burst = document.createElement("div");
+      burst.className = "confetti-burst";
+      burst.style.left = (rect.left + rect.width / 2) + "px";
+      burst.style.top = (rect.top + rect.height / 2 + window.scrollY) + "px";
+      for (var i = 0; i < 18; i++) {
+        var piece = document.createElement("span");
+        piece.className = "confetti-piece";
+        var angle = Math.random() * Math.PI * 2;
+        var dist = 60 + Math.random() * 70;
+        piece.style.setProperty("--dx", (Math.cos(angle) * dist).toFixed(0) + "px");
+        piece.style.setProperty("--dy", (Math.sin(angle) * dist).toFixed(0) + "px");
+        piece.style.background = "var(--" + colors[i % colors.length] + ")";
+        piece.style.animationDelay = (Math.random() * 0.15).toFixed(2) + "s";
+        burst.appendChild(piece);
+      }
+      document.body.appendChild(burst);
+      setTimeout(function () { burst.remove(); }, 1400);
+    }
+
+    ccCelebrate();
+    showToast("🎉 ¡Nueva fase! " + stage.label);
+  }
+
+  var COMPANION_STAGES = [
+    { min: 0, label: "Despertando", ring: 0.15, glow: 0, mouth: 2, eyes: "sleepy", blush: false },
+    { min: 3, label: "Encontrando el norte", ring: 0.4, glow: 0.12, mouth: 3.5, eyes: "open", blush: false },
+    { min: 8, label: "Rumbo claro", ring: 0.65, glow: 0.28, mouth: 5, eyes: "open", blush: false },
+    { min: 16, label: "Brillando", ring: 0.85, glow: 0.42, mouth: 6.5, eyes: "open", blush: true },
+    { min: 30, label: "Brújula plena", ring: 1, glow: 0.55, mouth: 8, eyes: "sparkle", blush: true }
+  ];
+
+  var CC_CIRCUMFERENCE = 2 * Math.PI * 22.5;
+  var ccCurrentEyes = "open";
+  var ccBlinkTimer = null;
+
+  function ccEyesMarkup(kind) {
+    if (kind === "sleepy" || kind === "closed") {
+      return '<path d="M18.7 16.5 L23.9 16.5" class="cc-eye"></path>' +
+        '<path d="M28.1 16.5 L33.3 16.5" class="cc-eye"></path>' +
+        '<path d="M18.5 15.6 L17.6 14.3" class="cc-lash"></path>' +
+        '<path d="M33.5 15.6 L34.4 14.3" class="cc-lash"></path>';
+    }
+    var eyeR = kind === "sparkle" ? 3.3 : 2.9;
+    var m = '<circle cx="21.3" cy="16.5" r="' + eyeR + '" class="cc-eye-dot"></circle>' +
+      '<circle cx="30.7" cy="16.5" r="' + eyeR + '" class="cc-eye-dot"></circle>' +
+      '<circle cx="22.3" cy="15.3" r="1.05" class="cc-eye-shine"></circle>' +
+      '<circle cx="31.7" cy="15.3" r="1.05" class="cc-eye-shine"></circle>' +
+      '<path d="M19.3 14.3 L18.2 13" class="cc-lash"></path>' +
+      '<path d="M32.7 14.3 L33.8 13" class="cc-lash"></path>';
+    if (kind === "sparkle") {
+      m += '<circle cx="20.1" cy="17.7" r="0.6" class="cc-eye-shine"></circle>' +
+        '<circle cx="29.5" cy="17.7" r="0.6" class="cc-eye-shine"></circle>';
+    }
+    return m;
+  }
+
+  function ccScheduleBlink() {
+    clearTimeout(ccBlinkTimer);
+    var reduceMotion = false;
+    try { reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+    if (reduceMotion) return;
+    var delay = 2600 + Math.random() * 3600;
+    ccBlinkTimer = setTimeout(function () {
+      var eyesEl = document.getElementById("cc-eyes");
+      if (eyesEl && ccCurrentEyes !== "sleepy") {
+        eyesEl.innerHTML = ccEyesMarkup("closed");
+        setTimeout(function () {
+          var stillThere = document.getElementById("cc-eyes");
+          if (stillThere) { stillThere.innerHTML = ccEyesMarkup(ccCurrentEyes); }
+          ccScheduleBlink();
+        }, 130);
+      } else {
+        ccScheduleBlink();
+      }
+    }, delay);
+  }
+
+  var CC_TIPS = [
+    { text: "Dormir bien triplica tus momentos «ajá» del día." },
+    { text: "¿Día flojo? Tengo 3 ideas rápidas para ti.", action: { tab: "herramientas", subtab: "bajon", label: "Ver ideas rápidas" } },
+    { text: "Compara menos, saborea más lo que ya tienes." },
+    { text: "En la Biblioteca tienes 24 técnicas con el dato que las respalda.", action: { tab: "biblioteca", label: "Ver la Biblioteca" } },
+    { text: "Hablar con un desconocido sienta mejor de lo que crees." },
+    { text: "¿Ya escribiste tu plan WOOP de esta semana?", action: { tab: "herramientas", subtab: "woop", label: "Ir a WOOP" } },
+    { text: "El ejercicio, aunque sea poco, ya mueve el ánimo." },
+    { text: "Marca solo una cosa para probar esta semana, no hace falta más.", action: { tab: "herramientas", subtab: "semana", label: "Ver propuesta semanal" } },
+    { text: "Dar a otra persona te sienta mejor que gastarlo en ti." },
+    { text: "¿Has visto la propuesta de hoy?", action: { tab: "hoy", label: "Ver propuesta de hoy" } },
+    { text: "Anticipar un plan ya te hace un poco más feliz." },
+    { text: "Tu entorno pesa más que tu fuerza de voluntad." }
+  ];
+  var ccBubbleTimer = null;
+  var ccLastTipIndex = -1;
+
+  function ccNavigateTo(tabName, subtabName) {
+    var btn = document.querySelector('.tab-btn[data-tab="' + tabName + '"]');
+    if (btn) { btn.click(); }
+    if (subtabName) {
+      var subBtn = document.querySelector('.subtab-btn[data-subtab="' + subtabName + '"]');
+      if (subBtn) { subBtn.click(); }
+    }
+  }
+
+  function ccShowBubble(tip) {
+    var bubble = document.getElementById("cc-bubble");
+    if (!bubble) return;
+    var html = '<span class="cc-bubble-text">' + tip.text + '</span>';
+    if (tip.action) {
+      html += '<button type="button" class="cc-bubble-btn" data-tab="' + tip.action.tab + '"' +
+        (tip.action.subtab ? ' data-subtab="' + tip.action.subtab + '"' : '') + '>' + tip.action.label + ' →</button>';
+    }
+    bubble.innerHTML = html;
+    bubble.classList.add("show");
+    clearTimeout(ccBubbleTimer);
+    ccBubbleTimer = setTimeout(function () { bubble.classList.remove("show"); }, tip.action ? 6500 : 4200);
+  }
+
+  function ccShowRandomTip() {
+    var idx = Math.floor(Math.random() * CC_TIPS.length);
+    if (CC_TIPS.length > 1 && idx === ccLastTipIndex) { idx = (idx + 1) % CC_TIPS.length; }
+    ccLastTipIndex = idx;
+    ccShowBubble(CC_TIPS[idx]);
+  }
+
+  (function () {
+    var bubbleEl = document.getElementById("cc-bubble");
+    if (!bubbleEl) return;
+    bubbleEl.addEventListener("click", function (e) {
+      var btn = e.target.closest(".cc-bubble-btn");
+      if (!btn) return;
+      ccNavigateTo(btn.getAttribute("data-tab"), btn.getAttribute("data-subtab"));
+      bubbleEl.classList.remove("show");
+    });
+  })();
+
+  function ccSpawnNotes(anchorEl) {
+    var reduceMotion = false;
+    try { reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+    if (reduceMotion) return;
+    var rect = anchorEl.getBoundingClientRect();
+    var notes = ["♪", "♫", "♬"];
+    var colors = ["rust", "gold", "sky"];
+    for (var i = 0; i < 3; i++) {
+      var span = document.createElement("span");
+      span.className = "cc-note";
+      span.textContent = notes[i % notes.length];
+      span.style.color = "var(--" + colors[i % colors.length] + ")";
+      span.style.left = (rect.left + rect.width / 2 + (i - 1) * 26) + "px";
+      span.style.top = (rect.top + window.scrollY + rect.height * 0.22) + "px";
+      span.style.animationDelay = (i * 0.12).toFixed(2) + "s";
+      document.body.appendChild(span);
+      (function (el) { setTimeout(function () { el.remove(); }, 1400); })(span);
+    }
+  }
+
+  function ccCelebrate() {
+    var visualEl = document.getElementById("companion-visual");
+    if (!visualEl) return;
+    visualEl.classList.remove("cc-celebrate");
+    void visualEl.offsetWidth;
+    visualEl.classList.add("cc-celebrate");
+    setTimeout(function () { visualEl.classList.remove("cc-celebrate"); }, 1150);
+    ccSpawnNotes(visualEl);
+    ccShowRandomTip();
+  }
+
+  function renderCompassVisual(stage) {
+    var el = document.getElementById("companion-visual");
+    if (!el) return;
+    var offset = CC_CIRCUMFERENCE * (1 - stage.ring);
+
+    ccCurrentEyes = stage.eyes;
+    var eyesSVG = ccEyesMarkup(stage.eyes);
+
+    var blushSVG = stage.blush
+      ? '<circle cx="16.7" cy="21.8" r="2.7" class="cc-blush"></circle><circle cx="35.3" cy="21.8" r="2.7" class="cc-blush"></circle>'
+      : '';
+
+    var mouthSVG = '<path d="M21.8 24.1 Q26 ' + (24.1 + stage.mouth * 0.9) + ' 30.2 24.1" class="cc-mouth" fill="none"></path>';
+
+    var noseSVG = '<circle cx="26" cy="20.6" r="0.5" class="cc-nose"></circle>';
+
+    var eyebrowsSVG =
+      '<path d="M19.6 12.4 Q21.9 11.7 24.2 12.4" class="cc-eyebrow"></path>' +
+      '<path d="M27.8 12.4 Q30.1 11.7 32.4 12.4" class="cc-eyebrow"></path>';
+
+    var heldCompassSVG =
+      '<path d="M18.5 33.5 Q18 40.5 26 40.8 Q34 40.5 33.5 33.5 Z" class="cc-pocket"></path>' +
+      '<path d="M19.6 34.6 Q26 36.8 32.4 34.6" class="cc-pocket-seam"></path>' +
+      '<circle cx="26" cy="37" r="3.6" class="cc-held-compass-ring"></circle>' +
+      '<path d="M26 34.1 L27 37 L26 36 L25 37 Z" class="cc-needle-n"></path>' +
+      '<path d="M26 39.9 L25 37 L26 38 L27 37 Z" class="cc-needle-s"></path>';
+
+    var hatSVG =
+      '<g transform="rotate(-7 26 9)">' +
+      '<path d="M18 9.8 Q18 2 26 2 Q34 2 34 9.8 Z" class="cc-hat-crown"></path>' +
+      '<path d="M20.5 5.5 Q21.5 2.8 25 2.4" class="cc-hat-shine"></path>' +
+      '<line x1="18" y1="8" x2="34" y2="8" class="cc-hat-band"></line>' +
+      '<ellipse cx="26" cy="9.8" rx="12" ry="2.6" class="cc-hat-brim"></ellipse>' +
+      '</g>';
+
+    var frecklesSVG =
+      '<circle cx="23.2" cy="19.6" r="0.35" class="cc-freckle"></circle>' +
+      '<circle cx="24.5" cy="20.3" r="0.35" class="cc-freckle"></circle>' +
+      '<circle cx="27.5" cy="20.3" r="0.35" class="cc-freckle"></circle>' +
+      '<circle cx="28.8" cy="19.6" r="0.35" class="cc-freckle"></circle>';
+
+    var hairSVG =
+      '<path d="M15.5 14 Q12 16.5 12.3 20.5" class="cc-hair-strand"></path>' +
+      '<ellipse cx="12" cy="21.3" rx="3.1" ry="4" class="cc-hair"></ellipse>' +
+      '<path d="M36.5 14 Q40 16.5 39.7 20.5" class="cc-hair-strand"></path>' +
+      '<ellipse cx="40" cy="21.3" rx="3.1" ry="4" class="cc-hair"></ellipse>' +
+      '<path d="M36.3 15.7 L36.3 18.3 L39 17 Z" class="cc-bow"></path>' +
+      '<path d="M41.7 15.7 L41.7 18.3 L39 17 Z" class="cc-bow"></path>' +
+      '<circle cx="39" cy="17" r="0.9" class="cc-bow-knot"></circle>';
+
+    var coatSVG =
+      '<path d="M16 27.5 Q13 34 14 41 Q26 43.2 38 41 Q39 34 36 27.5 Z" class="cc-coat"></path>' +
+      '<path d="M17.3 28.5 Q15 34 15.7 40" class="cc-coat-shine"></path>' +
+      '<path d="M17.6 27.5 Q21 30 24.3 32" class="cc-coat-collar"></path>' +
+      '<path d="M34.4 27.5 Q31 30 27.7 32" class="cc-coat-collar"></path>';
+
+    var armLeft = '<g class="cc-limb cc-arm-l"><path d="M15.5 28 L6 21"></path><circle cx="6" cy="21" r="2.4" class="cc-hand"></circle></g>';
+    var armRight = '<g class="cc-limb cc-arm-r"><path d="M36.5 28 L46 21"></path><circle cx="46" cy="21" r="2.4" class="cc-hand"></circle></g>';
+    var legLeft = '<g class="cc-limb cc-leg-l"><path d="M19.5 40.5 L15 44.5"></path><circle cx="15" cy="44.5" r="2" class="cc-foot"></circle></g>';
+    var legRight = '<g class="cc-limb cc-leg-r"><path d="M32.5 40.5 L37 44.5"></path><circle cx="37" cy="44.5" r="2" class="cc-foot"></circle></g>';
+
+    el.innerHTML =
+      '<svg width="230" height="230" viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<circle cx="26" cy="26" r="19" class="cc-glow" style="opacity:' + stage.glow + '"></circle>' +
+      '<circle cx="26" cy="26" r="22.5" class="cc-track" stroke-width="4.5" fill="none"></circle>' +
+      '<circle cx="26" cy="26" r="22.5" class="cc-ring" stroke-width="4.5" fill="none" stroke-linecap="round" ' +
+      'stroke-dasharray="' + CC_CIRCUMFERENCE.toFixed(2) + '" stroke-dashoffset="' + offset.toFixed(2) + '" ' +
+      'transform="rotate(-90 26 26)" stroke="url(#logoRing)"></circle>' +
+      armLeft + armRight + legLeft + legRight +
+      '<g class="cc-body-wrap">' +
+      coatSVG + heldCompassSVG +
+      '<circle cx="26" cy="18" r="11.3" class="cc-face-bg"></circle>' +
+      blushSVG + frecklesSVG + '<g id="cc-eyes">' + eyesSVG + '</g>' + eyebrowsSVG + noseSVG + mouthSVG + hairSVG + hatSVG +
+      '</g>' +
+      '</svg>';
+  }
+
+  function renderCompanion() {
+    var card = document.getElementById("companion-card");
+    if (!card) return;
+
+    var streakData = updateStreakData();
+    var triedCount = loadTried().length;
+    var woopCount = loadEntries().length;
+    var score = triedCount * 2 + woopCount * 3 + streakData.streak;
+
+    var stage = COMPANION_STAGES[0];
+    COMPANION_STAGES.forEach(function (s) { if (score >= s.min) stage = s; });
+
+    var LAST_STAGE_KEY = "happy-compass-last-stage";
+    var lastLabel;
+    try { lastLabel = localStorage.getItem(LAST_STAGE_KEY); } catch (e) { lastLabel = null; }
+    if (lastLabel && lastLabel !== stage.label) {
+      var newIndex = COMPANION_STAGES.indexOf(stage);
+      var oldIndex = COMPANION_STAGES.findIndex(function (s) { return s.label === lastLabel; });
+      if (newIndex > oldIndex) { celebrateStageUp(stage); }
+    }
+    if (lastLabel !== stage.label) {
+      saveSyncField("lastStage", stage.label);
+    }
+
+    renderCompassVisual(stage);
+    document.getElementById("companion-stage-label").textContent = stage.label;
+
+    var msgEl = document.getElementById("companion-msg");
+    if (streakData.daysAway > 1) {
+      msgEl.textContent = "Te ha echado de menos, pero no ha ido a ningún sitio. Seguís justo donde lo dejasteis — " + triedCount + " técnicas probadas juntas.";
+    } else if (score === 0) {
+      msgEl.textContent = "Acabáis de conoceros. Prueba tu primera técnica en \"Explora las 24 técnicas\" para que empiece a despertar.";
+    } else {
+      msgEl.textContent = "Lleva " + streakData.streak + " día" + (streakData.streak === 1 ? "" : "s") + " seguido" + (streakData.streak === 1 ? "" : "s") + " contigo, y ya habéis probado " + triedCount + " técnica" + (triedCount === 1 ? "" : "s") + " juntas.";
+    }
+  }
+
+  (function () {
+    var card = document.getElementById("companion-card");
+    if (!card) return;
+
+    var NAME_KEY = "happy-compass-companion-name";
+    var nameInput = document.getElementById("companion-name");
+    try { nameInput.value = localStorage.getItem(NAME_KEY) || ""; } catch (e) {}
+    var nameSyncTimer = null;
+    nameInput.addEventListener("input", function () {
+      try { localStorage.setItem(NAME_KEY, nameInput.value); } catch (e) {}
+      clearTimeout(nameSyncTimer);
+      nameSyncTimer = setTimeout(function () { pushToDb(NAME_KEY); }, 800);
+    });
+
+    var visualEl = document.getElementById("companion-visual");
+    if (visualEl) {
+      visualEl.addEventListener("click", function () { ccCelebrate(); });
+      visualEl.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ccCelebrate(); }
+      });
+    }
+
+    renderCompanion();
+    ccScheduleBlink();
+  })();
+
+  // ---------- Propuesta del día ----------
+
+  var DAY_PLAN = [
+    { emoji: "🌙", color: "grape", day: "Domingo", title: "Protege tu descanso", text: "Un rato sin objetivos hoy, y esta noche intenta dormir 7-8 horas. Es la base sobre la que se sostiene todo lo demás.", ideas: ["Deja el móvil cargando fuera del dormitorio esta noche", "Adelanta la hora de acostarte 30 minutos, aunque sea solo hoy", "Pasa 20 minutos sin ningún objetivo: pasear, no hacer nada"], why: "Con 5h de sueño el ánimo baja de forma medible, y dormir bien triplica los momentos de \"ajá\" al aprender algo nuevo. Dormir 5h o menos de forma habitual multiplica por 4 el riesgo de ictus." },
+    { emoji: "🙏", color: "gold", day: "Lunes", title: "Escribe 3 cosas por las que estás agradecida", text: "La técnica más potente del curso. No hace falta que sean grandes &mdash;anótalas, sin más.", ideas: ["Sé concreta: \"que Ana me ayudó con el informe\", no \"mi trabajo\"", "Dile a una de esas personas por qué se lo agradeces, en persona", "Guárdalo en un sitio que veas cada lunes, para poder repasarlo luego"], why: "Escribir lo que agradeces una vez por semana sube la satisfacción con la vida casi medio punto, mejora la salud física y hace que hagas más ejercicio. Además, no puedes sentir gratitud y envidia al mismo tiempo &mdash;una apaga la otra." },
+    { emoji: "💛", color: "rust", day: "Martes", title: "Haz algo amable por alguien", text: "Aunque sea pequeño. Es de lo que más felicidad da, y de lo que menos nos acordamos de hacer.", ideas: ["Manda un mensaje de agradecimiento a alguien, sin motivo especial", "Paga el café o el bus a la persona que tengas detrás", "Ayuda con algo pequeño a alguien antes de que te lo pida"], why: "Concentrar varios actos de bondad en un solo día sube más el ánimo que repartirlos. Y ayudar a otra persona activa en tu cerebro casi la misma zona de recompensa que ganar dinero o comer algo delicioso." },
+    { emoji: "🔀", color: "sky", day: "Miércoles", title: "Cambia algo pequeño de tu rutina", text: "Otra ruta, otro sitio, otro orden en tu tarde. Rompe la costumbre para volver a notar las cosas.", ideas: ["Cambia la ruta que haces siempre, aunque sea un rodeo pequeño", "Pon música distinta a la que sueles escuchar", "Invierte el orden de tus tareas de la tarde"], why: "Cuanto más repites lo mismo, más te acostumbras y menos lo notas &mdash;es la \"adaptación hedónica\". Cambiar algo pequeño resetea ese punto de referencia y vuelves a sentirlo de verdad." },
+    { emoji: "👋", color: "leaf", day: "Jueves", title: "Habla un poco más con alguien", text: "Un vecino, alguien en la fila del súper. Nos equivocamos prediciendo que será incómodo &mdash;casi siempre sienta mejor de lo esperado.", ideas: ["Habla con quien tengas al lado en una cola o en el transporte", "Llama por teléfono en vez de mandar un mensaje", "Pregunta \"¿qué tal el día?\" y espera de verdad la respuesta"], why: "En experimentos en tren y autobús, la gente predijo que hablar con un desconocido sería incómodo. Pasó justo lo contrario: subió el ánimo más que el silencio, tanto en quien habla como en quien escucha." },
+    { emoji: "🍃", color: "teal", day: "Viernes", title: "Saborea algo bueno, a propósito", text: "Párate un minuto en algo que ya está pasando y disfrútalo con calma, sin pensar en lo que viene después.", ideas: ["Come algo despacio, sin móvil, notando de verdad el sabor", "Párate un minuto a mirar el cielo o algo bonito que tengas cerca", "Cuando algo te siente bien, dilo en voz alta: \"qué a gusto estoy ahora\""], why: "Notar conscientemente algo bueno alarga el tiempo antes de que te acostumbres a ello. Revivir un recuerdo feliz solo 8 minutos al día, unos días a la semana, se seguía notando 4 semanas después." },
+    { emoji: "🎟️", color: "gold", day: "Sábado", title: "Elige un plan, no una compra", text: "Si te vas a dar un capricho, que sea una experiencia &mdash;un paseo, una comida compartida, un plan&mdash; antes que un objeto.", ideas: ["Un paseo por un sitio en el que no hayas estado antes", "Queda con alguien para hacer algo, no solo para \"veros\"", "Reserva un plan pequeño con antelación &mdash;anticiparlo ya suma"], why: "Las compras materiales se quedan y dejan de sorprender. Anticipar una experiencia es hasta 2,5 veces más placentero que anticipar una compra, y semanas después, el recuerdo de la experiencia sigue ganando." }
+  ];
+
+  (function renderToday() {
+    var el = document.getElementById("today-card");
+    if (!el) return;
+    var now = new Date();
+    var plan = DAY_PLAN[now.getDay()];
+    var MONTHS = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"];
+
+    el.style.borderLeftColor = "var(--" + plan.color + ")";
+    el.style.background = "var(--" + plan.color + "-soft)";
+
+    el.innerHTML =
+      '<div class="today-badge" style="background:var(--' + plan.color + ')">' +
+        '<span class="num">' + now.getDate() + '</span><span class="mon">' + MONTHS[now.getMonth()] + '</span>' +
+      '</div>' +
+      '<div class="today-body">' +
+        '<div class="today-day" style="color:var(--' + plan.color + ')">Propuesta para hoy &middot; ' + plan.day + '</div>' +
+        '<h2 class="today-title">' + plan.title + '</h2>' +
+        '<p class="today-text">' + plan.text + '</p>' +
+        '<ul class="today-ideas">' + plan.ideas.map(function (i) { return "<li>" + i + "</li>"; }).join("") + '</ul>' +
+        '<button class="today-why-btn" id="today-why-btn" type="button">¿Por qué funciona?</button>' +
+        '<div class="today-why" id="today-why">' + plan.why + '</div>' +
+      '</div>';
+
+    document.getElementById("today-why-btn").addEventListener("click", function () {
+      var box = document.getElementById("today-why");
+      var open = box.classList.toggle("open");
+      this.textContent = open ? "Ocultar explicación" : "¿Por qué funciona?";
+    });
+  })();
+
+  // ---------- Pestañas ----------
+
+  (function () {
+    var tabs = document.getElementById("tabs");
+    if (!tabs) return;
+    tabs.addEventListener("click", function (e) {
+      var btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      var name = btn.getAttribute("data-tab");
+
+      tabs.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+
+      document.querySelectorAll(".tab-panel").forEach(function (p) { p.classList.remove("active"); });
+      var panel = document.getElementById("panel-" + name);
+      if (panel) panel.classList.add("active");
+
+      if (name === "hoy" && typeof renderCompanion === "function") { renderCompanion(); }
+      if (name === "comunidad" && typeof startExperiencias === "function") { startExperiencias(); }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  })();
+
+  // ---------- Sub-pestañas dentro de Herramientas ----------
+
+  (function () {
+    var subtabs = document.getElementById("subtabs-herramientas");
+    if (!subtabs) return;
+    subtabs.addEventListener("click", function (e) {
+      var btn = e.target.closest(".subtab-btn");
+      if (!btn) return;
+      var name = btn.getAttribute("data-subtab");
+
+      subtabs.querySelectorAll(".subtab-btn").forEach(function (b) { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+
+      document.querySelectorAll(".subtab-panel").forEach(function (p) { p.classList.remove("active"); });
+      var panel = document.getElementById("subpanel-" + name);
+      if (panel) panel.classList.add("active");
+    });
+  })();
+
+  // ---------- Modal de ajustes ----------
+
+  (function () {
+    var overlay = document.getElementById("settings-overlay");
+    var gearBtn = document.getElementById("settings-gear-btn");
+    var closeBtn = document.getElementById("settings-close-btn");
+    if (!overlay || !gearBtn) return;
+
+    function open() { overlay.classList.remove("hidden"); }
+    function close() { overlay.classList.add("hidden"); }
+
+    gearBtn.addEventListener("click", open);
+    if (closeBtn) closeBtn.addEventListener("click", close);
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) close(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !overlay.classList.contains("hidden")) close();
+    });
+  })();
+
+  var CARDS = [
+    { cat: "adaptacion", tag: "Adaptación", title: "Compra experiencias, no cosas", text: "Los objetos se quedan y dejan de sorprender. Una experiencia se acaba y no da tiempo a acostumbrarse.", stat: "2,5×", statLabel: "más placentero anticipar un viaje que anticipar comprar algo material" },
+    { cat: "adaptacion", tag: "Adaptación", title: "Saborea a propósito", text: "Notar conscientemente que algo bueno está pasando &mdash;contarlo, compartirlo, estar presente&mdash; alarga el subidón antes de que la mente se acostumbre.", stat: "4 sem.", statLabel: "de más emociones positivas revivir un recuerdo feliz 8 min/día, 3 días" },
+    { cat: "adaptacion", tag: "Adaptación", title: "Visualiza que no hubiera pasado", text: "Imaginar cómo sería tu vida sin ese logro o esa relación te devuelve al principio de la curva de la felicidad.", stat: "+1 pto", statLabel: "en satisfacción de pareja tras 15 min escribiendo cómo podríais no haberos conocido" },
+    { cat: "adaptacion", tag: "Adaptación", title: "“Que este momento sea el último”", text: "Imaginar que algo bueno que tienes está a punto de acabarse te saca de la costumbre y te hace apreciarlo otra vez.", stat: "↑", statLabel: "la felicidad sube cuando piensas que te queda poco tiempo con algo, no mucho" },
+    { cat: "adaptacion", tag: "Adaptación", title: "Interrumpe lo bueno, no lo malo", text: "Pausar y retomar algo agradable (una canción, una serie) te da un nuevo subidón. Lo desagradable, mejor de una sentada.", stat: "↑↑", statLabel: "más disfrute al volver de una pausa que viéndolo todo seguido" },
+    { cat: "adaptacion", tag: "Adaptación", title: "Cambia la rutina", text: "Hacer siempre lo mismo, en el mismo orden, es la vía más rápida a la adaptación total. Espaciar y variar renueva el disfrute.", stat: "&mdash;", statLabel: "la variedad rompe el punto de referencia que te has acostumbrado a usar" },
+
+    { cat: "comparacion", tag: "Comparación social", title: "Di “stop” en voz alta", text: "Técnica de terapia cognitivo-conductual: en cuanto te pilles comparándote, corta el hábito diciéndolo literalmente.", stat: "&mdash;", statLabel: "fuerza una pausa consciente antes de que la comparación te afecte" },
+    { cat: "comparacion", tag: "Comparación social", title: "Cura lo que ves", text: "Lo que aparece en redes es el 2% mejor de la vida de los demás, comparado con tu vida entera. Cambiar el contenido que consumes cambia la vara de medir.", stat: "&mdash;", statLabel: "recordarte que está “fotoshopeado” reduce su poder como referencia" },
+    { cat: "comparacion", tag: "Comparación social", title: "Desconecta una semana", text: "Los propios datos del curso sugieren que dejar las redes una semana entera es más eficaz para la felicidad que un sueldo mejor.", stat: "2×", statLabel: "más efectivo que un buen sueldo, según la propia investigadora" },
+
+    { cat: "conexion", tag: "Gratitud", title: "Escribe 5 cosas que agradeces, cada semana", text: "No hace falta hacerlo a diario. Una vez por semana ya sube la satisfacción con la vida &mdash;y hasta te hace moverte más.", stat: "+0,5", statLabel: "puntos más en satisfacción vital, solo escribiendo gratitud una vez a la semana" },
+    { cat: "conexion", tag: "Conexión", title: "Sonríe y haz contacto visual", text: "Sin hablar con nadie. Solo por cruzarte con gente sonriendo y mirando a los ojos, tu ánimo sube y ves a los demás más simpáticos.", stat: "↑", statLabel: "mejora el ánimo incluso sin cruzar palabra, solo con el gesto" },
+    { cat: "conexion", tag: "Bondad", title: "Haz algo amable, aunque sea pequeño", text: "No hace falta que sea grande. Anotar tus propios actos de bondad ya sube la felicidad, sin hacer ninguno nuevo.", stat: "5", statLabel: "actos de bondad en un solo día suben más el ánimo que repartidos en la semana" },
+    { cat: "conexion", tag: "Bondad", title: "Gasta en otros, no en ti", text: "La técnica más potente y mejor probada del curso: dar tiene más efecto en tu felicidad que gastarlo en ti misma.", stat: "=", statLabel: "el efecto no depende de la cantidad &mdash;5€ dan el mismo subidón que 20€" },
+    { cat: "conexion", tag: "Conexión", title: "Habla con un desconocido", text: "Predecimos que será incómodo. Ocurre justo lo contrario: sube el ánimo más que ir en silencio, y a la otra persona también.", stat: "↑", statLabel: "predecimos justo lo contrario: creemos que la soledad es mejor, y es la peor opción" },
+    { cat: "conexion", tag: "Tiempo", title: "Prioriza tiempo sobre dinero", text: "Pensar en tener más tiempo libre &mdash;en vez de en ganar más&mdash; te empuja a socializar. Pensar en dinero te empuja a trabajar más.", stat: "70/30", statLabel: "la mayoría prioriza el dinero, pero quien prioriza el tiempo es más feliz" },
+    { cat: "conexion", tag: "Conexión", title: "Escribe una carta de agradecimiento", text: "No basta con sentir gratitud &mdash;expresarla a la persona en persona multiplica el efecto y dura meses.", stat: "3 meses", statLabel: "de felicidad extra medida tras una sola visita de agradecimiento" },
+
+    { cat: "cuerpo", tag: "Cuerpo y mente", title: "Medita, la técnica que sea", text: "No importa tanto el tipo &mdash;respiración, bondad amorosa, escaneo corporal&mdash; sino frenar el “vagabundeo mental” con regularidad.", stat: "47%", statLabel: "del tiempo la mente está en otro sitio, y eso nos hace menos felices" },
+    { cat: "cuerpo", tag: "Cuerpo y mente", title: "Prioriza dormir 7-8 horas", text: "Dormir poco baja el ánimo, empeora la memoria y el aprendizaje, y sube el riesgo de casi todo. Es gratis y no tiene efectos secundarios.", stat: "×4", statLabel: "más riesgo de ictus con 5h o menos de sueño de forma habitual" },
+    { cat: "cuerpo", tag: "Cuerpo y mente", title: "Muévete 30 min, 3 veces por semana", text: "En un estudio con depresión mayor, el ejercicio solo funcionó tan bien o mejor que un antidepresivo.", stat: "90%", statLabel: "de recuperación con solo ejercicio, frente a ~50% solo con medicación" },
+
+    { cat: "metas", tag: "Fortalezas", title: "Usa tus fortalezas de carácter", text: "El test VIA identifica tus fortalezas distintivas. Usar 4 de tus 7 principales a la vez es el punto dulce para sentir que algo es una vocación.", stat: "6 meses", statLabel: "de mejora en felicidad y menos síntomas depresivos, medido tras medio año" },
+    { cat: "metas", tag: "Fortalezas", title: "Busca el estado de “flow”", text: "Ni aburrimiento ni ansiedad: el reto justo a la altura de tu habilidad. Se da más en el trabajo que en el ocio fácil, aunque no lo creamos.", stat: "&mdash;", statLabel: "los mejores momentos llegan cuando el reto pone a prueba tu habilidad al máximo" },
+    { cat: "metas", tag: "Hábitos", title: "Cambia tu entorno, no tu fuerza de voluntad", text: "La fuerza de voluntad está sobrevalorada. Quita de tu vista lo que te tienta y pon a la vista lo que quieres hacer más.", stat: "48%", statLabel: "más caramelos comidos solo por tenerlos en la mesa en vez de a 2 metros" },
+    { cat: "metas", tag: "Metas", title: "Sé absurdamente específica", text: "No \"quiero meditar\": cuándo, dónde, cuánto tiempo, cuántas veces. La precisión te obliga a planear cómo hacerlo, y eso mejora el resultado.", stat: "&mdash;", statLabel: "quién, qué, dónde, cuándo &mdash;anótalo con cifras, no con intenciones" },
+    { cat: "metas", tag: "Metas", title: "Practica WOOP para tus deseos", text: "Deseo, resultado, obstáculo, plan &mdash;en ese orden. Convierte intenciones en hábitos reales. Herramienta abajo.", stat: "×2", statLabel: "más actividad física, 10 semanas después, frente a solo pensar en el objetivo" }
+  ];
+
+  var grid = document.getElementById("grid");
+  var filters = document.getElementById("filters");
+  var progressEl = document.getElementById("lib-progress");
+
+  function slugify(str) {
+    return str.toLowerCase()
+      .normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+
+  var CAT_COLOR = {
+    adaptacion: "teal",
+    comparacion: "grape",
+    conexion: "rust",
+    cuerpo: "sky",
+    metas: "gold"
+  };
+
+  CARDS.forEach(function (c) { c.id = slugify(c.title); });
+
+  var TRIED_KEY = "happy-compass-tried";
+
+  // Cada entrada: { id, date }. Se guarda la fecha para poder calcular
+  // cuántas técnicas se han probado ESTA semana (para el marcador de campeona).
+  function loadTried() {
+    try {
+      var raw = localStorage.getItem(TRIED_KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      // compatibilidad: si hay datos antiguos guardados como simples strings, migrarlos
+      return list.map(function (item) {
+        return typeof item === "string" ? { id: item, date: new Date().toISOString() } : item;
+      });
+    } catch (e) { return []; }
+  }
+
+  function saveTried(list) {
+    saveSyncField("tried", JSON.stringify(list));
+  }
+
+  function isTriedId(tried, id) {
+    return tried.some(function (t) { return t.id === id; });
+  }
+
+  function getWeekStart(now) {
+    var d = now || new Date();
+    var day = d.getDay();
+    var diff = (day === 0 ? -6 : 1) - day;
+    var monday = new Date(d.getFullYear(), d.getMonth(), d.getDate() + diff);
+    monday.setHours(0, 0, 0, 0);
+    return monday;
+  }
+
+  var CHAMPION_LEVELS = [
+    { min: 5, emoji: "🏆", title: "Happy Compass Champion", hint: "nivel máximo esta semana &mdash; sigue así." },
+    { min: 3, emoji: "🔥", title: "Casi campeona", hint: "2 más y eres Champion." },
+    { min: 1, emoji: "✨", title: "En racha", hint: "vas bien, sigue probando." },
+    { min: 0, emoji: "🌱", title: "Empezando la semana", hint: "prueba tu primera técnica." }
+  ];
+
+  function updateChampion() {
+    var banner = document.getElementById("champion-banner");
+    if (!banner) return;
+    var tried = loadTried();
+    var weekStart = getWeekStart();
+    var count = tried.filter(function (t) { return new Date(t.date) >= weekStart; }).length;
+    var level = CHAMPION_LEVELS.find(function (l) { return count >= l.min; });
+    banner.innerHTML =
+      '<div class="champion-emoji">' + level.emoji + '</div>' +
+      '<div><p class="champion-title">' + level.title + '</p>' +
+      '<p class="champion-sub"><b>' + count + '</b> técnica' + (count === 1 ? "" : "s") + ' probada' + (count === 1 ? "" : "s") + ' esta semana &middot; ' + level.hint + '</p></div>';
+  }
+
+  function updateProgress() {
+    var tried = loadTried();
+    var total = CARDS.length;
+    progressEl.innerHTML = '<b>' + tried.length + '</b> de <b>' + total + '</b> técnicas probadas';
+  }
+
+  function renderCards(filter) {
+    grid.innerHTML = "";
+    var tried = loadTried();
+    var list = filter === "todas" ? CARDS : CARDS.filter(function (c) { return c.cat === filter; });
+    list.forEach(function (c) {
+      var isTried = isTriedId(tried, c.id);
+      var card = document.createElement("article");
+      card.className = "card" + (isTried ? " is-tried" : "");
+      var catColor = CAT_COLOR[c.cat] || "teal";
+      card.innerHTML =
+        '<div class="card-cat" style="color:var(--' + catColor + ')">' + c.tag + '</div>' +
+        '<h3>' + c.title + '</h3>' +
+        '<p>' + c.text + '</p>' +
+        '<button class="card-try" data-id="' + c.id + '" type="button" aria-pressed="' + isTried + '">' + (isTried ? "Probada ✓" : "Quiero probarla") + '</button>' +
+        '<div class="stat"><span class="num">' + c.stat + '</span><span>' + c.statLabel + '</span></div>';
+      grid.appendChild(card);
+    });
+    updateProgress();
+  }
+
+  filters.addEventListener("click", function (e) {
+    var btn = e.target.closest(".chip");
+    if (!btn) return;
+    filters.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("active"); c.setAttribute("aria-pressed", "false"); });
+    btn.classList.add("active");
+    btn.setAttribute("aria-pressed", "true");
+    renderCards(btn.getAttribute("data-filter"));
+  });
+
+  grid.addEventListener("click", function (e) {
+    var btn = e.target.closest(".card-try");
+    if (!btn) return;
+    var id = btn.getAttribute("data-id");
+    var tried = loadTried();
+    var idx = tried.findIndex(function (t) { return t.id === id; });
+    var nowTried;
+    if (idx === -1) { tried.push({ id: id, date: new Date().toISOString() }); nowTried = true; } else { tried.splice(idx, 1); nowTried = false; }
+    saveTried(tried);
+    if (nowTried && typeof ccCelebrate === "function") { ccCelebrate(); }
+    var activeFilter = filters.querySelector(".chip.active").getAttribute("data-filter");
+    renderCards(activeFilter);
+    updateChampion();
+    showToast(nowTried ? "✓ Añadida a tus técnicas probadas" : "Quitada de tus técnicas probadas");
+  });
+
+  renderCards("todas");
+  if (typeof renderCheckin === "function") { renderCheckin(); }
+  updateChampion();
+
+  // ---------- Weekly checklist ----------
+
+  (function () {
+    var WEEK_KEY = "happy-compass-week";
+    var boxes = Array.prototype.slice.call(document.querySelectorAll("#week-list input[type='checkbox']"));
+    var saved;
+    try { saved = JSON.parse(localStorage.getItem(WEEK_KEY) || "{}"); } catch (e) { saved = {}; }
+
+    boxes.forEach(function (box) {
+      box.checked = !!saved[box.id];
+      box.closest(".week-item").classList.toggle("done", box.checked);
+      box.addEventListener("change", function () {
+        box.closest(".week-item").classList.toggle("done", box.checked);
+        var state = {};
+        boxes.forEach(function (b) { state[b.id] = b.checked; });
+        saveSyncField("week", JSON.stringify(state));
+      });
+    });
+  })();
+
+  // ---------- WOOP tool ----------
+
+  var STORAGE_KEY = "brujula-woop-entries";
+
+  function loadEntries() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveEntries(entries) {
+    saveSyncField("woop", JSON.stringify(entries));
+  }
+
+  var historyEl = document.getElementById("history");
+  var historyEmpty = document.getElementById("history-empty");
+
+  function renderHistory() {
+    var entries = loadEntries();
+    historyEl.querySelectorAll(".entry").forEach(function (n) { n.remove(); });
+
+    if (entries.length === 0) {
+      historyEmpty.style.display = "block";
+      return;
+    }
+    historyEmpty.style.display = "none";
+
+    entries.slice().reverse().forEach(function (entry) {
+      var div = document.createElement("div");
+      div.className = "entry";
+      var date = new Date(entry.date);
+      var dateStr = date.toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" });
+      div.innerHTML =
+        '<div class="entry-date"><span>' + dateStr + '</span><button class="entry-del" data-id="' + entry.id + '">borrar</button></div>' +
+        '<div class="entry-wish">' + escapeHtml(entry.wish) + '</div>' +
+        (entry.outcome ? '<div class="entry-row"><span class="tag">O</span><span>' + escapeHtml(entry.outcome) + '</span></div>' : '') +
+        (entry.obstacle ? '<div class="entry-row"><span class="tag">O</span><span>' + escapeHtml(entry.obstacle) + '</span></div>' : '') +
+        (entry.plan ? '<div class="entry-row"><span class="tag">P</span><span>' + escapeHtml(entry.plan) + '</span></div>' : '');
+      historyEl.appendChild(div);
+    });
+  }
+
+  function escapeHtml(str) {
+    var d = document.createElement("div");
+    d.textContent = str;
+    return d.innerHTML;
+  }
+
+  historyEl.addEventListener("click", function (e) {
+    var btn = e.target.closest(".entry-del");
+    if (!btn) return;
+    var id = btn.getAttribute("data-id");
+    var entries = loadEntries().filter(function (en) { return String(en.id) !== id; });
+    saveEntries(entries);
+    renderHistory();
+  });
+
+  var saveBtn = document.getElementById("save-btn");
+  var saveMsg = document.getElementById("save-msg");
+
+  saveBtn.addEventListener("click", function () {
+    var wish = document.getElementById("f-wish").value.trim();
+    if (!wish) {
+      document.getElementById("f-wish").focus();
+      return;
+    }
+    var entry = {
+      id: Date.now(),
+      date: new Date().toISOString(),
+      wish: wish,
+      outcome: document.getElementById("f-outcome").value.trim(),
+      obstacle: document.getElementById("f-obstacle").value.trim(),
+      plan: document.getElementById("f-plan").value.trim()
+    };
+    var entries = loadEntries();
+    entries.push(entry);
+    saveEntries(entries);
+    if (typeof ccCelebrate === "function") { ccCelebrate(); }
+
+    ["f-wish", "f-outcome", "f-obstacle", "f-plan"].forEach(function (id) {
+      document.getElementById(id).value = "";
+    });
+
+    renderHistory();
+    saveMsg.classList.add("show");
+    setTimeout(function () { saveMsg.classList.remove("show"); }, 2200);
+  });
+
+  renderHistory();
+
+  // ---------- Sincronización entre dispositivos (tus datos personales, vía db) ----------
+  // Todo sigue leyéndose/escribiéndose en localStorage como antes (para que la página
+  // funcione igual de rápido y sin conexión); esto además copia esos mismos datos a un
+  // documento privado en la base de datos del artefacto, para que te sigan entre tu móvil
+  // y tu ordenador mientras tengas la sesión de claude.ai iniciada en los dos.
+
+  var SYNC_MARKER_KEY = "happy-compass-sync-marker";
+  var meDb = null;
+
+  // Guarda en este navegador Y sincroniza, en una sola llamada. Sustituye al
+  // patrón anterior de "localStorage.setItem(...) + pushToDb(CLAVE)" repetido
+  // en cada función de guardado.
+  function saveSyncField(fieldName, rawValue) {
+    var field = SYNC_FIELDS[fieldName];
+    if (!field) return;
+    try {
+      if (rawValue === null || rawValue === undefined) { localStorage.removeItem(field.key); }
+      else { localStorage.setItem(field.key, rawValue); }
+    } catch (e) { /* sin almacenamiento disponible, no pasa nada */ }
+    pushToDb(field.key);
+  }
+
+  function collectSyncState() {
+    var obj = {};
+    SYNC_KEYS.forEach(function (k) {
+      var v;
+      try { v = localStorage.getItem(k); } catch (e) { v = null; }
+      obj[k] = v;
+    });
+    obj.updatedAt = new Date().toISOString();
+    return obj;
+  }
+
+  function refreshAllViewsFromLocal() {
+    Object.keys(SYNC_FIELDS).forEach(function (name) {
+      try { SYNC_FIELDS[name].refresh(); } catch (e) { /* un fallo al refrescar uno no debe tumbar los demás */ }
+    });
+  }
+
+  function applyRemoteState(obj) {
+    SYNC_KEYS.forEach(function (k) {
+      try {
+        if (obj[k] === null || obj[k] === undefined) { localStorage.removeItem(k); }
+        else { localStorage.setItem(k, obj[k]); }
+      } catch (e) { /* sin almacenamiento disponible */ }
+    });
+    refreshAllViewsFromLocal();
+  }
+
+  function setSyncStatus(text, isError) {
+    var el = document.getElementById("sync-status");
+    if (!el) return;
+    el.textContent = "Sincronización: " + text;
+    el.style.color = isError ? "var(--rust-ink)" : "";
+  }
+
+  function formatSyncTime(iso) {
+    try {
+      return new Date(iso).toLocaleString("es-ES", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    } catch (e) { return iso; }
+  }
+
+  function seedRemote() {
+    if (!meDb) return Promise.resolve(false);
+    var state = collectSyncState();
+    try { localStorage.setItem(SYNC_MARKER_KEY, state.updatedAt); } catch (e) {}
+    return meDb.set(state).then(function () {
+      setSyncStatus("activa · guardado " + formatSyncTime(state.updatedAt), false);
+      return true;
+    }).catch(function (e) {
+      setSyncStatus("no se pudo guardar (" + (e && e.code ? e.code : "error") + "). Se reintenta en el próximo cambio.", true);
+      return false;
+    });
+  }
+
+  // Empuja SOLO el dato que acaba de cambiar (changedKey), nunca el resto del
+  // historial: así dos dispositivos pueden cambiar cosas distintas casi a la vez
+  // sin que uno le pise al otro lo que aún no ha recibido. Sin changedKey, empuja
+  // todo (se usa solo al borrar todos los datos).
+  function pushToDb(changedKey) {
+    if (!meDb) return Promise.resolve(false);
+    var updatedAt = new Date().toISOString();
+    var payload;
+    if (changedKey) {
+      var v;
+      try { v = localStorage.getItem(changedKey); } catch (e) { v = null; }
+      payload = {};
+      payload[changedKey] = v;
+    } else {
+      payload = collectSyncState();
+    }
+    payload.updatedAt = updatedAt;
+    try { localStorage.setItem(SYNC_MARKER_KEY, updatedAt); } catch (e) {}
+    return meDb.update(payload).then(function () {
+      setSyncStatus("activa · guardado " + formatSyncTime(updatedAt), false);
+      return true;
+    }).catch(function (e) {
+      if (e && e.code === "invalid_argument") { return seedRemote(); }
+      setSyncStatus("no se pudo guardar (" + (e && e.code ? e.code : "error") + "). Se reintenta en el próximo cambio.", true);
+      return false;
+    });
+  }
+
+  (async function initCrossDeviceSync() {
+    if (typeof claude === "undefined" || !claude.use) {
+      setSyncStatus("no disponible en modo local (abre esto desde claude.ai)", true);
+      return;
+    }
+    var db;
+    try { db = await claude.use("db"); } catch (e) { db = null; }
+    if (!db) {
+      setSyncStatus("no se pudo conectar en esta vista", true);
+      return;
+    }
+    meDb = db.doc("me/data");
+    meDb.onSnapshot(function (snap) {
+      if (!snap.exists) { setSyncStatus("primera vez en este dispositivo, creando…", false); seedRemote(); return; }
+      var data = snap.data();
+      var remoteUpdatedAt = data && data.updatedAt;
+      var localMarker;
+      try { localMarker = localStorage.getItem(SYNC_MARKER_KEY); } catch (e) { localMarker = null; }
+      if (remoteUpdatedAt && localMarker && remoteUpdatedAt <= localMarker) {
+        setSyncStatus("activa · al día (" + formatSyncTime(remoteUpdatedAt) + ")", false);
+        return;
+      }
+      applyRemoteState(data || {});
+      if (remoteUpdatedAt) { try { localStorage.setItem(SYNC_MARKER_KEY, remoteUpdatedAt); } catch (e) {} }
+      setSyncStatus("activa · recibido de otro dispositivo (" + formatSyncTime(remoteUpdatedAt) + ")", false);
+    }, function (err) {
+      setSyncStatus("error al escuchar cambios (" + (err && err.code ? err.code : "?") + ")", true);
+    });
+  })();
+
+  // ---------- Comparte tu experiencia (compartido entre viewers, vía db) ----------
+  // Se arranca solo la primera vez que se abre esta pestaña, no al cargar la página,
+  // para que el aviso de "cargando" se vea de verdad en vez de resolverse en segundo plano.
+
+  var experienciasStarted = false;
+
+  function startExperiencias() {
+    if (experienciasStarted) return;
+    experienciasStarted = true;
+
+    var statusEl = document.getElementById("exp-status");
+    var formEl = document.getElementById("exp-form");
+    var feedEl = document.getElementById("exp-feed");
+    var feedEmpty = document.getElementById("exp-feed-empty");
+    var techSelect = document.getElementById("exp-technique");
+    var nameInput = document.getElementById("exp-name");
+    var textInput = document.getElementById("exp-text");
+    var expSaveBtn = document.getElementById("exp-save-btn");
+    var expSaveMsg = document.getElementById("exp-save-msg");
+
+    if (!techSelect) return;
+
+    techSelect.innerHTML = CARDS.map(function (c) {
+      return '<option value="' + c.id + '">' + c.title + '</option>';
+    }).join("");
+
+    function renderFeed(docs) {
+      feedEl.querySelectorAll(".exp-entry").forEach(function (n) { n.remove(); });
+      if (docs.length === 0) {
+        feedEmpty.style.display = "block";
+        return;
+      }
+      feedEmpty.style.display = "none";
+      docs.forEach(function (snap) {
+        var d = snap.data();
+        if (!d) return;
+        var card = CARDS.find(function (c) { return c.id === d.techniqueId; });
+        var dateStr = d.date ? new Date(d.date).toLocaleDateString("es-ES", { day: "numeric", month: "short" }) : "";
+        var div = document.createElement("div");
+        div.className = "exp-entry";
+        div.innerHTML =
+          '<div class="exp-entry-head"><span class="exp-entry-name">' + escapeHtml(d.name || "Anónimo") + '</span><span class="exp-entry-date">' + dateStr + '</span></div>' +
+          '<span class="exp-entry-tag">' + escapeHtml(card ? card.title : "Técnica") + '</span>' +
+          '<p class="exp-entry-text">' + escapeHtml(d.text || "") + '</p>';
+        feedEl.appendChild(div);
+      });
+    }
+
+    (async function init() {
+      var loadStart = Date.now();
+      var MIN_LOADING_MS = 500;
+      async function minDelay() {
+        var elapsed = Date.now() - loadStart;
+        if (elapsed < MIN_LOADING_MS) {
+          await new Promise(function (r) { setTimeout(r, MIN_LOADING_MS - elapsed); });
+        }
+      }
+
+      if (typeof claude === "undefined" || !claude.use) {
+        await minDelay();
+        statusEl.textContent = "Esto solo funciona abierto desde claude.ai, no como archivo local.";
+        statusEl.classList.add("is-error");
+        return;
+      }
+      var db;
+      try { db = await claude.use("db"); } catch (e) { db = null; }
+      if (!db) {
+        await minDelay();
+        statusEl.textContent = "No se ha podido conectar ahora mismo. Prueba a recargar la página.";
+        statusEl.classList.add("is-error");
+        return;
+      }
+
+      await minDelay();
+      statusEl.classList.remove("is-error");
+      statusEl.textContent = "Cuenta qué tal te fue con alguna técnica. Lo ve cualquiera con acceso a esta página.";
+      formEl.style.display = "block";
+
+      var col = db.collection("experiences");
+      col.orderBy("date", "desc").limit(50).onSnapshot(
+        function (snap) { renderFeed(snap.docs); },
+        function (err) { statusEl.textContent = "No se pudieron cargar las experiencias compartidas (" + err.code + ")."; statusEl.classList.add("is-error"); }
+      );
+
+      expSaveBtn.addEventListener("click", async function () {
+        var text = textInput.value.trim();
+        if (!text) { textInput.focus(); return; }
+        expSaveBtn.disabled = true;
+        try {
+          await col.add({
+            techniqueId: techSelect.value,
+            name: nameInput.value.trim() || "Anónimo",
+            text: text,
+            date: new Date().toISOString()
+          });
+          textInput.value = "";
+          expSaveMsg.classList.add("show");
+          setTimeout(function () { expSaveMsg.classList.remove("show"); }, 2200);
+        } catch (e) {
+          statusEl.textContent = "No se pudo compartir (" + (e && e.code ? e.code : "error") + "). Prueba de nuevo.";
+          statusEl.classList.add("is-error");
+        }
+        expSaveBtn.disabled = false;
+      });
+    })();
+  }
+
+  // ---------- Ajustes: resumen y borrado de datos ----------
+
+  (function () {
+    var summaryEl = document.getElementById("settings-summary");
+    var resetBtn = document.getElementById("reset-btn");
+    var resetMsg = document.getElementById("reset-msg");
+    if (!summaryEl) return;
+
+    function renderSummary() {
+      var triedCount = loadTried().length;
+      var woopCount = loadEntries().length;
+      var streakData;
+      try { streakData = JSON.parse(localStorage.getItem("happy-compass-streak") || "null"); } catch (e) { streakData = null; }
+      var streak = streakData ? streakData.streak : 0;
+
+      summaryEl.innerHTML =
+        '<div class="settings-stat"><span class="n">' + streak + '</span><span class="l">días de racha</span></div>' +
+        '<div class="settings-stat"><span class="n">' + triedCount + '</span><span class="l">técnicas probadas</span></div>' +
+        '<div class="settings-stat"><span class="n">' + woopCount + '</span><span class="l">planes WOOP guardados</span></div>';
+    }
+
+    renderSummary();
+    document.getElementById("settings-gear-btn").addEventListener("click", renderSummary);
+
+    // La confirmación va dentro de la página: la ventana confirm() del navegador
+    // está bloqueada en los artefactos y devolvía siempre "no".
+    var confirmBox = document.getElementById("reset-confirm");
+    function showConfirm(show) {
+      confirmBox.hidden = !show;
+      resetBtn.hidden = show;
+    }
+    resetBtn.addEventListener("click", function () { showConfirm(true); });
+    document.getElementById("reset-no").addEventListener("click", function () { showConfirm(false); });
+    document.getElementById("reset-yes").addEventListener("click", function () {
+      confirmBox.hidden = true;
+      SYNC_KEYS.forEach(function (key) {
+        try { localStorage.removeItem(key); } catch (e) { /* nada que hacer */ }
+      });
+      resetMsg.textContent = "Borrando…";
+      resetMsg.classList.add("show");
+      resetMsg.textContent = "Borrado ✓";
+      setTimeout(function () { location.reload(); }, 900);
+    });
+  })();
+
+  // ---------- Auto-chequeo de los cálculos con fechas (solo para desarrollo) ----------
+  // No toca tus datos ni la pantalla: solo llama a funciones de cálculo con fechas
+  // inventadas y comprueba el resultado. Se lanza a mano desde la consola con
+  // window.__hcSelfCheck(), o sola al abrir la página con ?selfcheck=1 al final de la dirección.
+
+  function runSelfChecks() {
+    var results = [];
+    function check(name, actual, expected) {
+      var ok = JSON.stringify(actual) === JSON.stringify(expected);
+      results.push({ name: name, ok: ok, actual: actual, expected: expected });
+    }
+    function streakOf(prev, now) {
+      var r = computeStreak(prev, now);
+      return { streak: r.data.streak, lastVisit: r.data.lastVisit, daysAway: r.daysAway, changed: r.changed };
+    }
+    function ymd(d) {
+      var p = function (n) { return n < 10 ? "0" + n : "" + n; };
+      return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+    }
+
+    // --- Racha ---
+    check("racha: primera visita", streakOf(null, new Date(2026, 9, 5, 10)), { streak: 1, lastVisit: "2026-10-05", daysAway: 0, changed: true });
+    check("racha: segunda visita el mismo día no cambia nada", streakOf({ lastVisit: "2026-10-05", streak: 3 }, new Date(2026, 9, 5, 22)), { streak: 3, lastVisit: "2026-10-05", daysAway: 0, changed: false });
+    check("racha: día seguido suma 1", streakOf({ lastVisit: "2026-10-05", streak: 3 }, new Date(2026, 9, 6, 8)), { streak: 4, lastVisit: "2026-10-06", daysAway: 1, changed: true });
+    check("racha: faltar 1 día la reinicia", streakOf({ lastVisit: "2026-10-05", streak: 9 }, new Date(2026, 9, 7, 8)), { streak: 1, lastVisit: "2026-10-07", daysAway: 2, changed: true });
+    check("racha: cambio de mes sigue sumando", streakOf({ lastVisit: "2026-09-30", streak: 5 }, new Date(2026, 9, 1, 9)), { streak: 6, lastVisit: "2026-10-01", daysAway: 1, changed: true });
+    check("racha: cambio de año sigue sumando", streakOf({ lastVisit: "2026-12-31", streak: 5 }, new Date(2027, 0, 1, 9)), { streak: 6, lastVisit: "2027-01-01", daysAway: 1, changed: true });
+    check("racha: cambio de hora de otoño (día de 25h)", streakOf({ lastVisit: "2026-10-24", streak: 2 }, new Date(2026, 9, 25, 9)), { streak: 3, lastVisit: "2026-10-25", daysAway: 1, changed: true });
+    check("racha: cambio de hora de primavera (día de 23h)", streakOf({ lastVisit: "2026-03-28", streak: 2 }, new Date(2026, 2, 29, 9)), { streak: 3, lastVisit: "2026-03-29", daysAway: 1, changed: true });
+    check("racha: dato antiguo sin número de racha", streakOf({ lastVisit: "2026-10-05" }, new Date(2026, 9, 6, 9)), { streak: 1, lastVisit: "2026-10-06", daysAway: 1, changed: true });
+
+    // --- Inicio de semana (lunes) ---
+    check("semana: un lunes es su propio inicio", ymd(getWeekStart(new Date(2026, 9, 5, 12))), "2026-10-05");
+    check("semana: miércoles", ymd(getWeekStart(new Date(2026, 9, 7, 12))), "2026-10-05");
+    check("semana: sábado", ymd(getWeekStart(new Date(2026, 9, 10, 12))), "2026-10-05");
+    check("semana: el domingo pertenece a la semana que empezó el lunes anterior", ymd(getWeekStart(new Date(2026, 9, 11, 12))), "2026-10-05");
+    check("semana: cruza el fin de mes", ymd(getWeekStart(new Date(2026, 9, 1, 12))), "2026-09-28");
+    check("semana: cruza el fin de año", ymd(getWeekStart(new Date(2027, 0, 1, 12))), "2026-12-28");
+    check("semana: empieza a las 00:00", getWeekStart(new Date(2026, 9, 7, 15, 30)).getHours(), 0);
+
+    // --- Patrón "te sientes mejor los…" ---
+    function c(date, mood) { return { date: date, mood: mood }; }
+    check("patrón: menos de 4 registros no dice nada", detectCheckinPattern([c("2026-10-05", 5), c("2026-10-12", 5), c("2026-10-06", 1)]), null);
+    check("patrón: ningún día con 2 registros no dice nada", detectCheckinPattern([c("2026-10-05", 5), c("2026-10-06", 4), c("2026-10-07", 3), c("2026-10-08", 2)]), null);
+    check("patrón: lunes claramente mejores", detectCheckinPattern([c("2026-10-05", 5), c("2026-10-12", 5), c("2026-10-06", 3), c("2026-10-13", 3)]), "Sueles sentirte mejor los lunes.");
+    check("patrón: diferencia pequeña (0,5) no cuenta", detectCheckinPattern([c("2026-10-05", 4), c("2026-10-12", 4), c("2026-10-06", 3), c("2026-10-13", 3)]), null);
+    check("patrón: si varios días destacan, gana el mejor", detectCheckinPattern([c("2026-10-05", 5), c("2026-10-12", 5), c("2026-10-07", 4), c("2026-10-14", 4), c("2026-10-06", 1), c("2026-10-13", 1), c("2026-10-20", 1), c("2026-10-27", 1)]), "Sueles sentirte mejor los lunes.");
+    check("patrón: gana el día mejor aunque vaya después en la semana", detectCheckinPattern([c("2026-10-05", 4), c("2026-10-12", 4), c("2026-10-07", 5), c("2026-10-14", 5), c("2026-10-06", 1), c("2026-10-13", 1), c("2026-10-20", 1), c("2026-10-27", 1)]), "Sueles sentirte mejor los miércoles.");
+    check("patrón: domingo (día 0) se reconoce", detectCheckinPattern([c("2026-10-04", 5), c("2026-10-11", 5), c("2026-10-05", 3), c("2026-10-12", 3)]), "Sueles sentirte mejor los domingos.");
+
+    var failed = results.filter(function (r) { return !r.ok; });
+    var summary = "[selfcheck] " + (results.length - failed.length) + "/" + results.length + " correctos";
+    if (failed.length) {
+      console.error(summary);
+      failed.forEach(function (r) { console.error("[selfcheck] FALLA: " + r.name, "obtenido:", r.actual, "esperado:", r.expected); });
+    } else {
+      console.log(summary);
+    }
+    return { total: results.length, failed: failed.length, results: results };
+  }
+
+  window.__hcSelfCheck = runSelfChecks;
+  if (/[?&]selfcheck=1/.test(location.search)) { runSelfChecks(); }
+})();
+</script>
+</body>
+</html>
